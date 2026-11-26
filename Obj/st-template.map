@@ -98,7 +98,7 @@ Section Cross References
     jkey.o(i.jkey_init) refers to stm32f10x_rcc.o(i.RCC_APB2PeriphClockCmd) for RCC_APB2PeriphClockCmd
     jkey.o(i.jkey_init) refers to stm32f10x_gpio.o(i.GPIO_Init) for GPIO_Init
     jkey.o(i.jkey_scan) refers to systick.o(i.delay_ms) for delay_ms
-    jkey.o(i.jkey_scan) refers to printfb.o(i.__0printf$bare) for __2printf
+    jkey.o(i.jkey_scan) refers to printf3.o(i.__0printf$3) for __2printf
     iic.o(i.IIC_Ack) refers to iic.o(i.SDA_OUT) for SDA_OUT
     iic.o(i.IIC_Ack) refers to systick.o(i.delay_us) for delay_us
     iic.o(i.IIC_Init) refers to stm32f10x_rcc.o(i.RCC_APB2PeriphClockCmd) for RCC_APB2PeriphClockCmd
@@ -173,17 +173,8 @@ Section Cross References
     music.o(i.PlayRhythm) refers to beep.o(i.beep_off) for beep_off
     music.o(i.PlayRhythm) refers to key.o(i.key_scan) for key_scan
     music.o(i.PlayRhythm) refers to music.o(.data) for KeyNum
-    main.o(i.main) refers to systick.o(i.systick_init) for systick_init
-    main.o(i.main) refers to key.o(i.key_init) for key_init
-    main.o(i.main) refers to misc.o(i.NVIC_PriorityGroupConfig) for NVIC_PriorityGroupConfig
-    main.o(i.main) refers to beep.o(i.beep_init) for beep_init
-    main.o(i.main) refers to usart1.o(i.usart1_init) for usart1_init
-    main.o(i.main) refers to printfb.o(i.__0printf$bare) for __2printf
-    main.o(i.main) refers to lcd.o(i.lcd_init) for lcd_init
-    main.o(i.main) refers to lcd.o(i.lcd_show_picture) for lcd_show_picture
-    main.o(i.main) refers to key.o(i.key_scan) for key_scan
-    main.o(i.main) refers to music.o(i.PlayMusic) for PlayMusic
-    main.o(i.main) refers to main.o(.constdata) for gImage_ima
+    stm32f10x_it.o(i.SysTick_Handler) refers to tasks.o(i.xTaskGetSchedulerState) for xTaskGetSchedulerState
+    stm32f10x_it.o(i.SysTick_Handler) refers to port.o(i.xPortSysTickHandler) for xPortSysTickHandler
     startup_stm32f10x_hd.o(RESET) refers to startup_stm32f10x_hd.o(STACK) for __initial_sp
     startup_stm32f10x_hd.o(RESET) refers to startup_stm32f10x_hd.o(.text) for Reset_Handler
     startup_stm32f10x_hd.o(RESET) refers to stm32f10x_it.o(i.NMI_Handler) for NMI_Handler
@@ -191,9 +182,8 @@ Section Cross References
     startup_stm32f10x_hd.o(RESET) refers to stm32f10x_it.o(i.MemManage_Handler) for MemManage_Handler
     startup_stm32f10x_hd.o(RESET) refers to stm32f10x_it.o(i.BusFault_Handler) for BusFault_Handler
     startup_stm32f10x_hd.o(RESET) refers to stm32f10x_it.o(i.UsageFault_Handler) for UsageFault_Handler
-    startup_stm32f10x_hd.o(RESET) refers to stm32f10x_it.o(i.SVC_Handler) for SVC_Handler
+    startup_stm32f10x_hd.o(RESET) refers to port.o(.emb_text) for SVC_Handler
     startup_stm32f10x_hd.o(RESET) refers to stm32f10x_it.o(i.DebugMon_Handler) for DebugMon_Handler
-    startup_stm32f10x_hd.o(RESET) refers to stm32f10x_it.o(i.PendSV_Handler) for PendSV_Handler
     startup_stm32f10x_hd.o(RESET) refers to stm32f10x_it.o(i.SysTick_Handler) for SysTick_Handler
     startup_stm32f10x_hd.o(RESET) refers to exti.o(i.EXTI9_5_IRQHandler) for EXTI9_5_IRQHandler
     startup_stm32f10x_hd.o(RESET) refers to usart1.o(i.USART1_IRQHandler) for USART1_IRQHandler
@@ -240,6 +230,609 @@ Section Cross References
     systick.o(i.delay_us) refers to systick.o(.data) for fac_us
     systick.o(i.systick_init) refers to misc.o(i.SysTick_CLKSourceConfig) for SysTick_CLKSourceConfig
     systick.o(i.systick_init) refers to systick.o(.data) for fac_us
+    heap_4.o(i.prvHeapInit) refers to heap_4.o(.bss) for ucHeap
+    heap_4.o(i.prvHeapInit) refers to heap_4.o(.data) for xStart
+    heap_4.o(i.prvInsertBlockIntoFreeList) refers to heap_4.o(.data) for xStart
+    heap_4.o(i.pvPortCalloc) refers to heap_4.o(i.pvPortMalloc) for pvPortMalloc
+    heap_4.o(i.pvPortCalloc) refers to memseta.o(.text) for __aeabi_memclr
+    heap_4.o(i.pvPortMalloc) refers to tasks.o(i.vTaskSuspendAll) for vTaskSuspendAll
+    heap_4.o(i.pvPortMalloc) refers to heap_4.o(i.prvHeapInit) for prvHeapInit
+    heap_4.o(i.pvPortMalloc) refers to printf3.o(i.__0printf$3) for __2printf
+    heap_4.o(i.pvPortMalloc) refers to heap_4.o(i.prvInsertBlockIntoFreeList) for prvInsertBlockIntoFreeList
+    heap_4.o(i.pvPortMalloc) refers to tasks.o(i.xTaskResumeAll) for xTaskResumeAll
+    heap_4.o(i.pvPortMalloc) refers to heap_4.o(.data) for pxEnd
+    heap_4.o(i.vPortFree) refers to printf3.o(i.__0printf$3) for __2printf
+    heap_4.o(i.vPortFree) refers to tasks.o(i.vTaskSuspendAll) for vTaskSuspendAll
+    heap_4.o(i.vPortFree) refers to heap_4.o(i.prvInsertBlockIntoFreeList) for prvInsertBlockIntoFreeList
+    heap_4.o(i.vPortFree) refers to tasks.o(i.xTaskResumeAll) for xTaskResumeAll
+    heap_4.o(i.vPortFree) refers to heap_4.o(.data) for xFreeBytesRemaining
+    heap_4.o(i.vPortGetHeapStats) refers to tasks.o(i.vTaskSuspendAll) for vTaskSuspendAll
+    heap_4.o(i.vPortGetHeapStats) refers to tasks.o(i.xTaskResumeAll) for xTaskResumeAll
+    heap_4.o(i.vPortGetHeapStats) refers to port.o(i.vPortEnterCritical) for vPortEnterCritical
+    heap_4.o(i.vPortGetHeapStats) refers to port.o(i.vPortExitCritical) for vPortExitCritical
+    heap_4.o(i.vPortGetHeapStats) refers to heap_4.o(.data) for xStart
+    heap_4.o(i.xPortGetFreeHeapSize) refers to heap_4.o(.data) for xFreeBytesRemaining
+    heap_4.o(i.xPortGetMinimumEverFreeHeapSize) refers to heap_4.o(.data) for xMinimumEverFreeBytesRemaining
+    port.o(.emb_text) refers to tasks.o(i.vTaskSwitchContext) for vTaskSwitchContext
+    port.o(.emb_text) refers to tasks.o(.data) for pxCurrentTCB
+    port.o(i.prvTaskExitError) refers to printf3.o(i.__0printf$3) for __2printf
+    port.o(i.prvTaskExitError) refers to port.o(.data) for uxCriticalNesting
+    port.o(i.pxPortInitialiseStack) refers to port.o(i.prvTaskExitError) for prvTaskExitError
+    port.o(i.vPortEndScheduler) refers to printf3.o(i.__0printf$3) for __2printf
+    port.o(i.vPortEndScheduler) refers to port.o(.data) for uxCriticalNesting
+    port.o(i.vPortEnterCritical) refers to printf3.o(i.__0printf$3) for __2printf
+    port.o(i.vPortEnterCritical) refers to port.o(.data) for uxCriticalNesting
+    port.o(i.vPortExitCritical) refers to printf3.o(i.__0printf$3) for __2printf
+    port.o(i.vPortExitCritical) refers to port.o(.data) for uxCriticalNesting
+    port.o(i.vPortSetupTimerInterrupt) refers to system_stm32f10x.o(.data) for SystemCoreClock
+    port.o(i.vPortValidateInterruptPriority) refers to port.o(.emb_text) for vPortGetIPSR
+    port.o(i.vPortValidateInterruptPriority) refers to printf3.o(i.__0printf$3) for __2printf
+    port.o(i.vPortValidateInterruptPriority) refers to port.o(.data) for ucMaxSysCallPriority
+    port.o(i.xPortStartScheduler) refers to printf3.o(i.__0printf$3) for __2printf
+    port.o(i.xPortStartScheduler) refers to port.o(i.vPortSetupTimerInterrupt) for vPortSetupTimerInterrupt
+    port.o(i.xPortStartScheduler) refers to port.o(.emb_text) for __asm___6_port_c_39a90d8d__prvStartFirstTask
+    port.o(i.xPortStartScheduler) refers to port.o(.data) for ucMaxSysCallPriority
+    port.o(i.xPortSysTickHandler) refers to tasks.o(i.xTaskIncrementTick) for xTaskIncrementTick
+    event_groups.o(i.vEventGroupClearBitsCallback) refers to event_groups.o(i.xEventGroupClearBits) for xEventGroupClearBits
+    event_groups.o(i.vEventGroupDelete) refers to printf3.o(i.__0printf$3) for __2printf
+    event_groups.o(i.vEventGroupDelete) refers to tasks.o(i.vTaskSuspendAll) for vTaskSuspendAll
+    event_groups.o(i.vEventGroupDelete) refers to tasks.o(i.vTaskRemoveFromUnorderedEventList) for vTaskRemoveFromUnorderedEventList
+    event_groups.o(i.vEventGroupDelete) refers to tasks.o(i.xTaskResumeAll) for xTaskResumeAll
+    event_groups.o(i.vEventGroupDelete) refers to heap_4.o(i.vPortFree) for vPortFree
+    event_groups.o(i.vEventGroupSetBitsCallback) refers to event_groups.o(i.xEventGroupSetBits) for xEventGroupSetBits
+    event_groups.o(i.xEventGroupClearBits) refers to printf3.o(i.__0printf$3) for __2printf
+    event_groups.o(i.xEventGroupClearBits) refers to port.o(i.vPortEnterCritical) for vPortEnterCritical
+    event_groups.o(i.xEventGroupClearBits) refers to port.o(i.vPortExitCritical) for vPortExitCritical
+    event_groups.o(i.xEventGroupClearBitsFromISR) refers to timers.o(i.xTimerPendFunctionCallFromISR) for xTimerPendFunctionCallFromISR
+    event_groups.o(i.xEventGroupClearBitsFromISR) refers to event_groups.o(i.vEventGroupClearBitsCallback) for vEventGroupClearBitsCallback
+    event_groups.o(i.xEventGroupCreate) refers to heap_4.o(i.pvPortMalloc) for pvPortMalloc
+    event_groups.o(i.xEventGroupCreate) refers to list.o(i.vListInitialise) for vListInitialise
+    event_groups.o(i.xEventGroupSetBits) refers to printf3.o(i.__0printf$3) for __2printf
+    event_groups.o(i.xEventGroupSetBits) refers to tasks.o(i.vTaskSuspendAll) for vTaskSuspendAll
+    event_groups.o(i.xEventGroupSetBits) refers to tasks.o(i.vTaskRemoveFromUnorderedEventList) for vTaskRemoveFromUnorderedEventList
+    event_groups.o(i.xEventGroupSetBits) refers to tasks.o(i.xTaskResumeAll) for xTaskResumeAll
+    event_groups.o(i.xEventGroupSetBitsFromISR) refers to timers.o(i.xTimerPendFunctionCallFromISR) for xTimerPendFunctionCallFromISR
+    event_groups.o(i.xEventGroupSetBitsFromISR) refers to event_groups.o(i.vEventGroupSetBitsCallback) for vEventGroupSetBitsCallback
+    event_groups.o(i.xEventGroupSync) refers to printf3.o(i.__0printf$3) for __2printf
+    event_groups.o(i.xEventGroupSync) refers to tasks.o(i.xTaskGetSchedulerState) for xTaskGetSchedulerState
+    event_groups.o(i.xEventGroupSync) refers to tasks.o(i.vTaskSuspendAll) for vTaskSuspendAll
+    event_groups.o(i.xEventGroupSync) refers to event_groups.o(i.xEventGroupSetBits) for xEventGroupSetBits
+    event_groups.o(i.xEventGroupSync) refers to tasks.o(i.vTaskPlaceOnUnorderedEventList) for vTaskPlaceOnUnorderedEventList
+    event_groups.o(i.xEventGroupSync) refers to tasks.o(i.xTaskResumeAll) for xTaskResumeAll
+    event_groups.o(i.xEventGroupSync) refers to tasks.o(i.uxTaskResetEventItemValue) for uxTaskResetEventItemValue
+    event_groups.o(i.xEventGroupSync) refers to port.o(i.vPortEnterCritical) for vPortEnterCritical
+    event_groups.o(i.xEventGroupSync) refers to port.o(i.vPortExitCritical) for vPortExitCritical
+    event_groups.o(i.xEventGroupWaitBits) refers to printf3.o(i.__0printf$3) for __2printf
+    event_groups.o(i.xEventGroupWaitBits) refers to tasks.o(i.xTaskGetSchedulerState) for xTaskGetSchedulerState
+    event_groups.o(i.xEventGroupWaitBits) refers to tasks.o(i.vTaskSuspendAll) for vTaskSuspendAll
+    event_groups.o(i.xEventGroupWaitBits) refers to event_groups.o(i.prvTestWaitCondition) for prvTestWaitCondition
+    event_groups.o(i.xEventGroupWaitBits) refers to tasks.o(i.vTaskPlaceOnUnorderedEventList) for vTaskPlaceOnUnorderedEventList
+    event_groups.o(i.xEventGroupWaitBits) refers to tasks.o(i.xTaskResumeAll) for xTaskResumeAll
+    event_groups.o(i.xEventGroupWaitBits) refers to tasks.o(i.uxTaskResetEventItemValue) for uxTaskResetEventItemValue
+    event_groups.o(i.xEventGroupWaitBits) refers to port.o(i.vPortEnterCritical) for vPortEnterCritical
+    event_groups.o(i.xEventGroupWaitBits) refers to port.o(i.vPortExitCritical) for vPortExitCritical
+    queue.o(i.pcQueueGetName) refers to printf3.o(i.__0printf$3) for __2printf
+    queue.o(i.pcQueueGetName) refers to queue.o(.bss) for xQueueRegistry
+    queue.o(i.prvCopyDataFromQueue) refers to memcpya.o(.text) for __aeabi_memcpy
+    queue.o(i.prvCopyDataToQueue) refers to tasks.o(i.xTaskPriorityDisinherit) for xTaskPriorityDisinherit
+    queue.o(i.prvCopyDataToQueue) refers to memcpya.o(.text) for __aeabi_memcpy
+    queue.o(i.prvInitialiseMutex) refers to queue.o(i.xQueueGenericSend) for xQueueGenericSend
+    queue.o(i.prvInitialiseNewQueue) refers to queue.o(i.xQueueGenericReset) for xQueueGenericReset
+    queue.o(i.prvIsQueueEmpty) refers to port.o(i.vPortEnterCritical) for vPortEnterCritical
+    queue.o(i.prvIsQueueEmpty) refers to port.o(i.vPortExitCritical) for vPortExitCritical
+    queue.o(i.prvIsQueueFull) refers to port.o(i.vPortEnterCritical) for vPortEnterCritical
+    queue.o(i.prvIsQueueFull) refers to port.o(i.vPortExitCritical) for vPortExitCritical
+    queue.o(i.prvNotifyQueueSetContainer) refers to printf3.o(i.__0printf$3) for __2printf
+    queue.o(i.prvNotifyQueueSetContainer) refers to queue.o(i.prvCopyDataToQueue) for prvCopyDataToQueue
+    queue.o(i.prvNotifyQueueSetContainer) refers to tasks.o(i.xTaskRemoveFromEventList) for xTaskRemoveFromEventList
+    queue.o(i.prvNotifyQueueSetContainer) refers to tasks.o(i.uxTaskGetNumberOfTasks) for uxTaskGetNumberOfTasks
+    queue.o(i.prvUnlockQueue) refers to port.o(i.vPortEnterCritical) for vPortEnterCritical
+    queue.o(i.prvUnlockQueue) refers to queue.o(i.prvNotifyQueueSetContainer) for prvNotifyQueueSetContainer
+    queue.o(i.prvUnlockQueue) refers to tasks.o(i.vTaskMissedYield) for vTaskMissedYield
+    queue.o(i.prvUnlockQueue) refers to tasks.o(i.xTaskRemoveFromEventList) for xTaskRemoveFromEventList
+    queue.o(i.prvUnlockQueue) refers to port.o(i.vPortExitCritical) for vPortExitCritical
+    queue.o(i.uxQueueMessagesWaiting) refers to printf3.o(i.__0printf$3) for __2printf
+    queue.o(i.uxQueueMessagesWaiting) refers to port.o(i.vPortEnterCritical) for vPortEnterCritical
+    queue.o(i.uxQueueMessagesWaiting) refers to port.o(i.vPortExitCritical) for vPortExitCritical
+    queue.o(i.uxQueueMessagesWaitingFromISR) refers to printf3.o(i.__0printf$3) for __2printf
+    queue.o(i.uxQueueSpacesAvailable) refers to printf3.o(i.__0printf$3) for __2printf
+    queue.o(i.uxQueueSpacesAvailable) refers to port.o(i.vPortEnterCritical) for vPortEnterCritical
+    queue.o(i.uxQueueSpacesAvailable) refers to port.o(i.vPortExitCritical) for vPortExitCritical
+    queue.o(i.vQueueAddToRegistry) refers to printf3.o(i.__0printf$3) for __2printf
+    queue.o(i.vQueueAddToRegistry) refers to queue.o(.bss) for xQueueRegistry
+    queue.o(i.vQueueDelete) refers to printf3.o(i.__0printf$3) for __2printf
+    queue.o(i.vQueueDelete) refers to queue.o(i.vQueueUnregisterQueue) for vQueueUnregisterQueue
+    queue.o(i.vQueueDelete) refers to heap_4.o(i.vPortFree) for vPortFree
+    queue.o(i.vQueueUnregisterQueue) refers to printf3.o(i.__0printf$3) for __2printf
+    queue.o(i.vQueueUnregisterQueue) refers to queue.o(.bss) for xQueueRegistry
+    queue.o(i.vQueueWaitForMessageRestricted) refers to port.o(i.vPortEnterCritical) for vPortEnterCritical
+    queue.o(i.vQueueWaitForMessageRestricted) refers to port.o(i.vPortExitCritical) for vPortExitCritical
+    queue.o(i.vQueueWaitForMessageRestricted) refers to tasks.o(i.vTaskPlaceOnEventListRestricted) for vTaskPlaceOnEventListRestricted
+    queue.o(i.vQueueWaitForMessageRestricted) refers to queue.o(i.prvUnlockQueue) for prvUnlockQueue
+    queue.o(i.xQueueAddToSet) refers to port.o(i.vPortEnterCritical) for vPortEnterCritical
+    queue.o(i.xQueueAddToSet) refers to port.o(i.vPortExitCritical) for vPortExitCritical
+    queue.o(i.xQueueCreateCountingSemaphore) refers to queue.o(i.xQueueGenericCreate) for xQueueGenericCreate
+    queue.o(i.xQueueCreateCountingSemaphore) refers to printf3.o(i.__0printf$3) for __2printf
+    queue.o(i.xQueueCreateMutex) refers to queue.o(i.xQueueGenericCreate) for xQueueGenericCreate
+    queue.o(i.xQueueCreateMutex) refers to queue.o(i.prvInitialiseMutex) for prvInitialiseMutex
+    queue.o(i.xQueueCreateSet) refers to queue.o(i.xQueueGenericCreate) for xQueueGenericCreate
+    queue.o(i.xQueueGenericCreate) refers to heap_4.o(i.pvPortMalloc) for pvPortMalloc
+    queue.o(i.xQueueGenericCreate) refers to queue.o(i.prvInitialiseNewQueue) for prvInitialiseNewQueue
+    queue.o(i.xQueueGenericCreate) refers to printf3.o(i.__0printf$3) for __2printf
+    queue.o(i.xQueueGenericReset) refers to printf3.o(i.__0printf$3) for __2printf
+    queue.o(i.xQueueGenericReset) refers to port.o(i.vPortEnterCritical) for vPortEnterCritical
+    queue.o(i.xQueueGenericReset) refers to tasks.o(i.xTaskRemoveFromEventList) for xTaskRemoveFromEventList
+    queue.o(i.xQueueGenericReset) refers to list.o(i.vListInitialise) for vListInitialise
+    queue.o(i.xQueueGenericReset) refers to port.o(i.vPortExitCritical) for vPortExitCritical
+    queue.o(i.xQueueGenericSend) refers to printf3.o(i.__0printf$3) for __2printf
+    queue.o(i.xQueueGenericSend) refers to tasks.o(i.xTaskGetSchedulerState) for xTaskGetSchedulerState
+    queue.o(i.xQueueGenericSend) refers to port.o(i.vPortEnterCritical) for vPortEnterCritical
+    queue.o(i.xQueueGenericSend) refers to queue.o(i.prvCopyDataToQueue) for prvCopyDataToQueue
+    queue.o(i.xQueueGenericSend) refers to queue.o(i.prvNotifyQueueSetContainer) for prvNotifyQueueSetContainer
+    queue.o(i.xQueueGenericSend) refers to tasks.o(i.xTaskRemoveFromEventList) for xTaskRemoveFromEventList
+    queue.o(i.xQueueGenericSend) refers to port.o(i.vPortExitCritical) for vPortExitCritical
+    queue.o(i.xQueueGenericSend) refers to tasks.o(i.vTaskInternalSetTimeOutState) for vTaskInternalSetTimeOutState
+    queue.o(i.xQueueGenericSend) refers to tasks.o(i.vTaskSuspendAll) for vTaskSuspendAll
+    queue.o(i.xQueueGenericSend) refers to tasks.o(i.xTaskCheckForTimeOut) for xTaskCheckForTimeOut
+    queue.o(i.xQueueGenericSend) refers to queue.o(i.prvIsQueueFull) for prvIsQueueFull
+    queue.o(i.xQueueGenericSend) refers to tasks.o(i.vTaskPlaceOnEventList) for vTaskPlaceOnEventList
+    queue.o(i.xQueueGenericSend) refers to queue.o(i.prvUnlockQueue) for prvUnlockQueue
+    queue.o(i.xQueueGenericSend) refers to tasks.o(i.xTaskResumeAll) for xTaskResumeAll
+    queue.o(i.xQueueGenericSendFromISR) refers to printf3.o(i.__0printf$3) for __2printf
+    queue.o(i.xQueueGenericSendFromISR) refers to port.o(i.vPortValidateInterruptPriority) for vPortValidateInterruptPriority
+    queue.o(i.xQueueGenericSendFromISR) refers to queue.o(i.prvCopyDataToQueue) for prvCopyDataToQueue
+    queue.o(i.xQueueGenericSendFromISR) refers to queue.o(i.prvNotifyQueueSetContainer) for prvNotifyQueueSetContainer
+    queue.o(i.xQueueGenericSendFromISR) refers to tasks.o(i.xTaskRemoveFromEventList) for xTaskRemoveFromEventList
+    queue.o(i.xQueueGenericSendFromISR) refers to tasks.o(i.uxTaskGetNumberOfTasks) for uxTaskGetNumberOfTasks
+    queue.o(i.xQueueGiveFromISR) refers to printf3.o(i.__0printf$3) for __2printf
+    queue.o(i.xQueueGiveFromISR) refers to port.o(i.vPortValidateInterruptPriority) for vPortValidateInterruptPriority
+    queue.o(i.xQueueGiveFromISR) refers to queue.o(i.prvNotifyQueueSetContainer) for prvNotifyQueueSetContainer
+    queue.o(i.xQueueGiveFromISR) refers to tasks.o(i.xTaskRemoveFromEventList) for xTaskRemoveFromEventList
+    queue.o(i.xQueueGiveFromISR) refers to tasks.o(i.uxTaskGetNumberOfTasks) for uxTaskGetNumberOfTasks
+    queue.o(i.xQueueGiveMutexRecursive) refers to printf3.o(i.__0printf$3) for __2printf
+    queue.o(i.xQueueGiveMutexRecursive) refers to tasks.o(i.xTaskGetCurrentTaskHandle) for xTaskGetCurrentTaskHandle
+    queue.o(i.xQueueGiveMutexRecursive) refers to queue.o(i.xQueueGenericSend) for xQueueGenericSend
+    queue.o(i.xQueueIsQueueEmptyFromISR) refers to printf3.o(i.__0printf$3) for __2printf
+    queue.o(i.xQueueIsQueueFullFromISR) refers to printf3.o(i.__0printf$3) for __2printf
+    queue.o(i.xQueuePeek) refers to printf3.o(i.__0printf$3) for __2printf
+    queue.o(i.xQueuePeek) refers to tasks.o(i.xTaskGetSchedulerState) for xTaskGetSchedulerState
+    queue.o(i.xQueuePeek) refers to port.o(i.vPortEnterCritical) for vPortEnterCritical
+    queue.o(i.xQueuePeek) refers to queue.o(i.prvCopyDataFromQueue) for prvCopyDataFromQueue
+    queue.o(i.xQueuePeek) refers to tasks.o(i.xTaskRemoveFromEventList) for xTaskRemoveFromEventList
+    queue.o(i.xQueuePeek) refers to port.o(i.vPortExitCritical) for vPortExitCritical
+    queue.o(i.xQueuePeek) refers to tasks.o(i.vTaskInternalSetTimeOutState) for vTaskInternalSetTimeOutState
+    queue.o(i.xQueuePeek) refers to tasks.o(i.vTaskSuspendAll) for vTaskSuspendAll
+    queue.o(i.xQueuePeek) refers to tasks.o(i.xTaskCheckForTimeOut) for xTaskCheckForTimeOut
+    queue.o(i.xQueuePeek) refers to queue.o(i.prvIsQueueEmpty) for prvIsQueueEmpty
+    queue.o(i.xQueuePeek) refers to tasks.o(i.vTaskPlaceOnEventList) for vTaskPlaceOnEventList
+    queue.o(i.xQueuePeek) refers to queue.o(i.prvUnlockQueue) for prvUnlockQueue
+    queue.o(i.xQueuePeek) refers to tasks.o(i.xTaskResumeAll) for xTaskResumeAll
+    queue.o(i.xQueuePeekFromISR) refers to printf3.o(i.__0printf$3) for __2printf
+    queue.o(i.xQueuePeekFromISR) refers to port.o(i.vPortValidateInterruptPriority) for vPortValidateInterruptPriority
+    queue.o(i.xQueuePeekFromISR) refers to queue.o(i.prvCopyDataFromQueue) for prvCopyDataFromQueue
+    queue.o(i.xQueueReceive) refers to printf3.o(i.__0printf$3) for __2printf
+    queue.o(i.xQueueReceive) refers to tasks.o(i.xTaskGetSchedulerState) for xTaskGetSchedulerState
+    queue.o(i.xQueueReceive) refers to port.o(i.vPortEnterCritical) for vPortEnterCritical
+    queue.o(i.xQueueReceive) refers to queue.o(i.prvCopyDataFromQueue) for prvCopyDataFromQueue
+    queue.o(i.xQueueReceive) refers to tasks.o(i.xTaskRemoveFromEventList) for xTaskRemoveFromEventList
+    queue.o(i.xQueueReceive) refers to port.o(i.vPortExitCritical) for vPortExitCritical
+    queue.o(i.xQueueReceive) refers to tasks.o(i.vTaskInternalSetTimeOutState) for vTaskInternalSetTimeOutState
+    queue.o(i.xQueueReceive) refers to tasks.o(i.vTaskSuspendAll) for vTaskSuspendAll
+    queue.o(i.xQueueReceive) refers to tasks.o(i.xTaskCheckForTimeOut) for xTaskCheckForTimeOut
+    queue.o(i.xQueueReceive) refers to queue.o(i.prvIsQueueEmpty) for prvIsQueueEmpty
+    queue.o(i.xQueueReceive) refers to tasks.o(i.vTaskPlaceOnEventList) for vTaskPlaceOnEventList
+    queue.o(i.xQueueReceive) refers to queue.o(i.prvUnlockQueue) for prvUnlockQueue
+    queue.o(i.xQueueReceive) refers to tasks.o(i.xTaskResumeAll) for xTaskResumeAll
+    queue.o(i.xQueueReceiveFromISR) refers to printf3.o(i.__0printf$3) for __2printf
+    queue.o(i.xQueueReceiveFromISR) refers to port.o(i.vPortValidateInterruptPriority) for vPortValidateInterruptPriority
+    queue.o(i.xQueueReceiveFromISR) refers to queue.o(i.prvCopyDataFromQueue) for prvCopyDataFromQueue
+    queue.o(i.xQueueReceiveFromISR) refers to tasks.o(i.xTaskRemoveFromEventList) for xTaskRemoveFromEventList
+    queue.o(i.xQueueReceiveFromISR) refers to tasks.o(i.uxTaskGetNumberOfTasks) for uxTaskGetNumberOfTasks
+    queue.o(i.xQueueRemoveFromSet) refers to port.o(i.vPortEnterCritical) for vPortEnterCritical
+    queue.o(i.xQueueRemoveFromSet) refers to port.o(i.vPortExitCritical) for vPortExitCritical
+    queue.o(i.xQueueSelectFromSet) refers to queue.o(i.xQueueReceive) for xQueueReceive
+    queue.o(i.xQueueSelectFromSetFromISR) refers to queue.o(i.xQueueReceiveFromISR) for xQueueReceiveFromISR
+    queue.o(i.xQueueSemaphoreTake) refers to printf3.o(i.__0printf$3) for __2printf
+    queue.o(i.xQueueSemaphoreTake) refers to tasks.o(i.xTaskGetSchedulerState) for xTaskGetSchedulerState
+    queue.o(i.xQueueSemaphoreTake) refers to port.o(i.vPortEnterCritical) for vPortEnterCritical
+    queue.o(i.xQueueSemaphoreTake) refers to tasks.o(i.pvTaskIncrementMutexHeldCount) for pvTaskIncrementMutexHeldCount
+    queue.o(i.xQueueSemaphoreTake) refers to tasks.o(i.xTaskRemoveFromEventList) for xTaskRemoveFromEventList
+    queue.o(i.xQueueSemaphoreTake) refers to port.o(i.vPortExitCritical) for vPortExitCritical
+    queue.o(i.xQueueSemaphoreTake) refers to tasks.o(i.vTaskInternalSetTimeOutState) for vTaskInternalSetTimeOutState
+    queue.o(i.xQueueSemaphoreTake) refers to tasks.o(i.vTaskSuspendAll) for vTaskSuspendAll
+    queue.o(i.xQueueSemaphoreTake) refers to tasks.o(i.xTaskCheckForTimeOut) for xTaskCheckForTimeOut
+    queue.o(i.xQueueSemaphoreTake) refers to queue.o(i.prvIsQueueEmpty) for prvIsQueueEmpty
+    queue.o(i.xQueueSemaphoreTake) refers to tasks.o(i.xTaskPriorityInherit) for xTaskPriorityInherit
+    queue.o(i.xQueueSemaphoreTake) refers to tasks.o(i.vTaskPlaceOnEventList) for vTaskPlaceOnEventList
+    queue.o(i.xQueueSemaphoreTake) refers to queue.o(i.prvUnlockQueue) for prvUnlockQueue
+    queue.o(i.xQueueSemaphoreTake) refers to tasks.o(i.xTaskResumeAll) for xTaskResumeAll
+    queue.o(i.xQueueSemaphoreTake) refers to queue.o(i.prvGetDisinheritPriorityAfterTimeout) for prvGetDisinheritPriorityAfterTimeout
+    queue.o(i.xQueueSemaphoreTake) refers to tasks.o(i.vTaskPriorityDisinheritAfterTimeout) for vTaskPriorityDisinheritAfterTimeout
+    queue.o(i.xQueueTakeMutexRecursive) refers to printf3.o(i.__0printf$3) for __2printf
+    queue.o(i.xQueueTakeMutexRecursive) refers to tasks.o(i.xTaskGetCurrentTaskHandle) for xTaskGetCurrentTaskHandle
+    queue.o(i.xQueueTakeMutexRecursive) refers to queue.o(i.xQueueSemaphoreTake) for xQueueSemaphoreTake
+    stream_buffer.o(i.prvInitialiseNewStreamBuffer) refers to memseta.o(.text) for memset
+    stream_buffer.o(i.prvInitialiseNewStreamBuffer) refers to printf3.o(i.__0printf$3) for __2printf
+    stream_buffer.o(i.prvReadBytesFromBuffer) refers to printf3.o(i.__0printf$3) for __2printf
+    stream_buffer.o(i.prvReadBytesFromBuffer) refers to memcpya.o(.text) for __aeabi_memcpy
+    stream_buffer.o(i.prvReadMessageFromBuffer) refers to stream_buffer.o(i.prvReadBytesFromBuffer) for prvReadBytesFromBuffer
+    stream_buffer.o(i.prvWriteBytesToBuffer) refers to printf3.o(i.__0printf$3) for __2printf
+    stream_buffer.o(i.prvWriteBytesToBuffer) refers to memcpya.o(.text) for __aeabi_memcpy
+    stream_buffer.o(i.prvWriteMessageToBuffer) refers to printf3.o(i.__0printf$3) for __2printf
+    stream_buffer.o(i.prvWriteMessageToBuffer) refers to stream_buffer.o(i.prvWriteBytesToBuffer) for prvWriteBytesToBuffer
+    stream_buffer.o(i.vStreamBufferDelete) refers to printf3.o(i.__0printf$3) for __2printf
+    stream_buffer.o(i.vStreamBufferDelete) refers to heap_4.o(i.vPortFree) for vPortFree
+    stream_buffer.o(i.vStreamBufferDelete) refers to memseta.o(.text) for __aeabi_memclr4
+    stream_buffer.o(i.xStreamBufferBytesAvailable) refers to printf3.o(i.__0printf$3) for __2printf
+    stream_buffer.o(i.xStreamBufferBytesAvailable) refers to stream_buffer.o(i.prvBytesInBuffer) for prvBytesInBuffer
+    stream_buffer.o(i.xStreamBufferGenericCreate) refers to printf3.o(i.__0printf$3) for __2printf
+    stream_buffer.o(i.xStreamBufferGenericCreate) refers to heap_4.o(i.pvPortMalloc) for pvPortMalloc
+    stream_buffer.o(i.xStreamBufferGenericCreate) refers to stream_buffer.o(i.prvInitialiseNewStreamBuffer) for prvInitialiseNewStreamBuffer
+    stream_buffer.o(i.xStreamBufferIsEmpty) refers to printf3.o(i.__0printf$3) for __2printf
+    stream_buffer.o(i.xStreamBufferIsFull) refers to printf3.o(i.__0printf$3) for __2printf
+    stream_buffer.o(i.xStreamBufferIsFull) refers to stream_buffer.o(i.xStreamBufferSpacesAvailable) for xStreamBufferSpacesAvailable
+    stream_buffer.o(i.xStreamBufferNextMessageLengthBytes) refers to printf3.o(i.__0printf$3) for __2printf
+    stream_buffer.o(i.xStreamBufferNextMessageLengthBytes) refers to stream_buffer.o(i.prvBytesInBuffer) for prvBytesInBuffer
+    stream_buffer.o(i.xStreamBufferNextMessageLengthBytes) refers to stream_buffer.o(i.prvReadBytesFromBuffer) for prvReadBytesFromBuffer
+    stream_buffer.o(i.xStreamBufferReceive) refers to printf3.o(i.__0printf$3) for __2printf
+    stream_buffer.o(i.xStreamBufferReceive) refers to port.o(i.vPortEnterCritical) for vPortEnterCritical
+    stream_buffer.o(i.xStreamBufferReceive) refers to stream_buffer.o(i.prvBytesInBuffer) for prvBytesInBuffer
+    stream_buffer.o(i.xStreamBufferReceive) refers to tasks.o(i.xTaskGenericNotifyStateClear) for xTaskGenericNotifyStateClear
+    stream_buffer.o(i.xStreamBufferReceive) refers to tasks.o(i.xTaskGetCurrentTaskHandle) for xTaskGetCurrentTaskHandle
+    stream_buffer.o(i.xStreamBufferReceive) refers to port.o(i.vPortExitCritical) for vPortExitCritical
+    stream_buffer.o(i.xStreamBufferReceive) refers to tasks.o(i.xTaskGenericNotifyWait) for xTaskGenericNotifyWait
+    stream_buffer.o(i.xStreamBufferReceive) refers to stream_buffer.o(i.prvReadMessageFromBuffer) for prvReadMessageFromBuffer
+    stream_buffer.o(i.xStreamBufferReceive) refers to tasks.o(i.vTaskSuspendAll) for vTaskSuspendAll
+    stream_buffer.o(i.xStreamBufferReceive) refers to tasks.o(i.xTaskGenericNotify) for xTaskGenericNotify
+    stream_buffer.o(i.xStreamBufferReceive) refers to tasks.o(i.xTaskResumeAll) for xTaskResumeAll
+    stream_buffer.o(i.xStreamBufferReceiveCompletedFromISR) refers to printf3.o(i.__0printf$3) for __2printf
+    stream_buffer.o(i.xStreamBufferReceiveCompletedFromISR) refers to tasks.o(i.xTaskGenericNotifyFromISR) for xTaskGenericNotifyFromISR
+    stream_buffer.o(i.xStreamBufferReceiveFromISR) refers to printf3.o(i.__0printf$3) for __2printf
+    stream_buffer.o(i.xStreamBufferReceiveFromISR) refers to stream_buffer.o(i.prvBytesInBuffer) for prvBytesInBuffer
+    stream_buffer.o(i.xStreamBufferReceiveFromISR) refers to stream_buffer.o(i.prvReadMessageFromBuffer) for prvReadMessageFromBuffer
+    stream_buffer.o(i.xStreamBufferReceiveFromISR) refers to tasks.o(i.xTaskGenericNotifyFromISR) for xTaskGenericNotifyFromISR
+    stream_buffer.o(i.xStreamBufferReset) refers to printf3.o(i.__0printf$3) for __2printf
+    stream_buffer.o(i.xStreamBufferReset) refers to port.o(i.vPortEnterCritical) for vPortEnterCritical
+    stream_buffer.o(i.xStreamBufferReset) refers to stream_buffer.o(i.prvInitialiseNewStreamBuffer) for prvInitialiseNewStreamBuffer
+    stream_buffer.o(i.xStreamBufferReset) refers to port.o(i.vPortExitCritical) for vPortExitCritical
+    stream_buffer.o(i.xStreamBufferSend) refers to printf3.o(i.__0printf$3) for __2printf
+    stream_buffer.o(i.xStreamBufferSend) refers to tasks.o(i.vTaskSetTimeOutState) for vTaskSetTimeOutState
+    stream_buffer.o(i.xStreamBufferSend) refers to port.o(i.vPortEnterCritical) for vPortEnterCritical
+    stream_buffer.o(i.xStreamBufferSend) refers to stream_buffer.o(i.xStreamBufferSpacesAvailable) for xStreamBufferSpacesAvailable
+    stream_buffer.o(i.xStreamBufferSend) refers to tasks.o(i.xTaskGenericNotifyStateClear) for xTaskGenericNotifyStateClear
+    stream_buffer.o(i.xStreamBufferSend) refers to tasks.o(i.xTaskGetCurrentTaskHandle) for xTaskGetCurrentTaskHandle
+    stream_buffer.o(i.xStreamBufferSend) refers to port.o(i.vPortExitCritical) for vPortExitCritical
+    stream_buffer.o(i.xStreamBufferSend) refers to tasks.o(i.xTaskGenericNotifyWait) for xTaskGenericNotifyWait
+    stream_buffer.o(i.xStreamBufferSend) refers to tasks.o(i.xTaskCheckForTimeOut) for xTaskCheckForTimeOut
+    stream_buffer.o(i.xStreamBufferSend) refers to stream_buffer.o(i.prvWriteMessageToBuffer) for prvWriteMessageToBuffer
+    stream_buffer.o(i.xStreamBufferSend) refers to stream_buffer.o(i.prvBytesInBuffer) for prvBytesInBuffer
+    stream_buffer.o(i.xStreamBufferSend) refers to tasks.o(i.vTaskSuspendAll) for vTaskSuspendAll
+    stream_buffer.o(i.xStreamBufferSend) refers to tasks.o(i.xTaskGenericNotify) for xTaskGenericNotify
+    stream_buffer.o(i.xStreamBufferSend) refers to tasks.o(i.xTaskResumeAll) for xTaskResumeAll
+    stream_buffer.o(i.xStreamBufferSendCompletedFromISR) refers to printf3.o(i.__0printf$3) for __2printf
+    stream_buffer.o(i.xStreamBufferSendCompletedFromISR) refers to tasks.o(i.xTaskGenericNotifyFromISR) for xTaskGenericNotifyFromISR
+    stream_buffer.o(i.xStreamBufferSendFromISR) refers to printf3.o(i.__0printf$3) for __2printf
+    stream_buffer.o(i.xStreamBufferSendFromISR) refers to stream_buffer.o(i.xStreamBufferSpacesAvailable) for xStreamBufferSpacesAvailable
+    stream_buffer.o(i.xStreamBufferSendFromISR) refers to stream_buffer.o(i.prvWriteMessageToBuffer) for prvWriteMessageToBuffer
+    stream_buffer.o(i.xStreamBufferSendFromISR) refers to stream_buffer.o(i.prvBytesInBuffer) for prvBytesInBuffer
+    stream_buffer.o(i.xStreamBufferSendFromISR) refers to tasks.o(i.xTaskGenericNotifyFromISR) for xTaskGenericNotifyFromISR
+    stream_buffer.o(i.xStreamBufferSetTriggerLevel) refers to printf3.o(i.__0printf$3) for __2printf
+    stream_buffer.o(i.xStreamBufferSpacesAvailable) refers to printf3.o(i.__0printf$3) for __2printf
+    tasks.o(i.eTaskGetState) refers to printf3.o(i.__0printf$3) for __2printf
+    tasks.o(i.eTaskGetState) refers to port.o(i.vPortEnterCritical) for vPortEnterCritical
+    tasks.o(i.eTaskGetState) refers to port.o(i.vPortExitCritical) for vPortExitCritical
+    tasks.o(i.eTaskGetState) refers to tasks.o(.data) for pxCurrentTCB
+    tasks.o(i.eTaskGetState) refers to tasks.o(.bss) for xSuspendedTaskList
+    tasks.o(i.pcTaskGetName) refers to printf3.o(i.__0printf$3) for __2printf
+    tasks.o(i.pcTaskGetName) refers to tasks.o(.data) for pxCurrentTCB
+    tasks.o(i.prvAddCurrentTaskToDelayedList) refers to list.o(i.uxListRemove) for uxListRemove
+    tasks.o(i.prvAddCurrentTaskToDelayedList) refers to list.o(i.vListInsert) for vListInsert
+    tasks.o(i.prvAddCurrentTaskToDelayedList) refers to tasks.o(.data) for xTickCount
+    tasks.o(i.prvAddCurrentTaskToDelayedList) refers to tasks.o(.bss) for xSuspendedTaskList
+    tasks.o(i.prvAddNewTaskToReadyList) refers to port.o(i.vPortEnterCritical) for vPortEnterCritical
+    tasks.o(i.prvAddNewTaskToReadyList) refers to tasks.o(i.prvInitialiseTaskLists) for prvInitialiseTaskLists
+    tasks.o(i.prvAddNewTaskToReadyList) refers to port.o(i.vPortExitCritical) for vPortExitCritical
+    tasks.o(i.prvAddNewTaskToReadyList) refers to tasks.o(.data) for uxCurrentNumberOfTasks
+    tasks.o(i.prvAddNewTaskToReadyList) refers to tasks.o(.bss) for pxReadyTasksLists
+    tasks.o(i.prvCheckTasksWaitingTermination) refers to port.o(i.vPortEnterCritical) for vPortEnterCritical
+    tasks.o(i.prvCheckTasksWaitingTermination) refers to list.o(i.uxListRemove) for uxListRemove
+    tasks.o(i.prvCheckTasksWaitingTermination) refers to port.o(i.vPortExitCritical) for vPortExitCritical
+    tasks.o(i.prvCheckTasksWaitingTermination) refers to tasks.o(i.prvDeleteTCB) for prvDeleteTCB
+    tasks.o(i.prvCheckTasksWaitingTermination) refers to tasks.o(.bss) for xTasksWaitingTermination
+    tasks.o(i.prvCheckTasksWaitingTermination) refers to tasks.o(.data) for uxCurrentNumberOfTasks
+    tasks.o(i.prvDeleteTCB) refers to heap_4.o(i.vPortFree) for vPortFree
+    tasks.o(i.prvIdleTask) refers to tasks.o(i.prvCheckTasksWaitingTermination) for prvCheckTasksWaitingTermination
+    tasks.o(i.prvIdleTask) refers to tasks.o(.bss) for pxReadyTasksLists
+    tasks.o(i.prvInitialiseNewTask) refers to memseta.o(.text) for __aeabi_memset
+    tasks.o(i.prvInitialiseNewTask) refers to printf3.o(i.__0printf$3) for __2printf
+    tasks.o(i.prvInitialiseNewTask) refers to list.o(i.vListInitialiseItem) for vListInitialiseItem
+    tasks.o(i.prvInitialiseNewTask) refers to port.o(i.pxPortInitialiseStack) for pxPortInitialiseStack
+    tasks.o(i.prvInitialiseTaskLists) refers to list.o(i.vListInitialise) for vListInitialise
+    tasks.o(i.prvInitialiseTaskLists) refers to tasks.o(.bss) for pxReadyTasksLists
+    tasks.o(i.prvInitialiseTaskLists) refers to tasks.o(.data) for pxDelayedTaskList
+    tasks.o(i.prvListTasksWithinSingleList) refers to tasks.o(i.vTaskGetInfo) for vTaskGetInfo
+    tasks.o(i.prvResetNextTaskUnblockTime) refers to tasks.o(.data) for pxDelayedTaskList
+    tasks.o(i.prvTaskIsTaskSuspended) refers to printf3.o(i.__0printf$3) for __2printf
+    tasks.o(i.prvTaskIsTaskSuspended) refers to tasks.o(.bss) for xSuspendedTaskList
+    tasks.o(i.prvWriteNameToBuffer) refers to strcpy.o(.text) for strcpy
+    tasks.o(i.prvWriteNameToBuffer) refers to strlen.o(.text) for strlen
+    tasks.o(i.pvTaskIncrementMutexHeldCount) refers to tasks.o(.data) for pxCurrentTCB
+    tasks.o(i.ulTaskGenericNotifyTake) refers to printf3.o(i.__0printf$3) for __2printf
+    tasks.o(i.ulTaskGenericNotifyTake) refers to port.o(i.vPortEnterCritical) for vPortEnterCritical
+    tasks.o(i.ulTaskGenericNotifyTake) refers to tasks.o(i.prvAddCurrentTaskToDelayedList) for prvAddCurrentTaskToDelayedList
+    tasks.o(i.ulTaskGenericNotifyTake) refers to port.o(i.vPortExitCritical) for vPortExitCritical
+    tasks.o(i.ulTaskGenericNotifyTake) refers to tasks.o(.data) for pxCurrentTCB
+    tasks.o(i.ulTaskGenericNotifyValueClear) refers to port.o(i.vPortEnterCritical) for vPortEnterCritical
+    tasks.o(i.ulTaskGenericNotifyValueClear) refers to port.o(i.vPortExitCritical) for vPortExitCritical
+    tasks.o(i.ulTaskGenericNotifyValueClear) refers to tasks.o(.data) for pxCurrentTCB
+    tasks.o(i.uxTaskGetNumberOfTasks) refers to tasks.o(.data) for uxCurrentNumberOfTasks
+    tasks.o(i.uxTaskGetStackHighWaterMark) refers to tasks.o(i.prvTaskCheckFreeStackSpace) for prvTaskCheckFreeStackSpace
+    tasks.o(i.uxTaskGetStackHighWaterMark) refers to tasks.o(.data) for pxCurrentTCB
+    tasks.o(i.uxTaskGetSystemState) refers to tasks.o(i.vTaskSuspendAll) for vTaskSuspendAll
+    tasks.o(i.uxTaskGetSystemState) refers to tasks.o(i.prvListTasksWithinSingleList) for prvListTasksWithinSingleList
+    tasks.o(i.uxTaskGetSystemState) refers to tasks.o(i.xTaskResumeAll) for xTaskResumeAll
+    tasks.o(i.uxTaskGetSystemState) refers to tasks.o(.data) for uxCurrentNumberOfTasks
+    tasks.o(i.uxTaskGetSystemState) refers to tasks.o(.bss) for pxReadyTasksLists
+    tasks.o(i.uxTaskPriorityGet) refers to port.o(i.vPortEnterCritical) for vPortEnterCritical
+    tasks.o(i.uxTaskPriorityGet) refers to port.o(i.vPortExitCritical) for vPortExitCritical
+    tasks.o(i.uxTaskPriorityGet) refers to tasks.o(.data) for pxCurrentTCB
+    tasks.o(i.uxTaskPriorityGetFromISR) refers to port.o(i.vPortValidateInterruptPriority) for vPortValidateInterruptPriority
+    tasks.o(i.uxTaskPriorityGetFromISR) refers to tasks.o(.data) for pxCurrentTCB
+    tasks.o(i.uxTaskResetEventItemValue) refers to tasks.o(.data) for pxCurrentTCB
+    tasks.o(i.vTaskDelay) refers to printf3.o(i.__0printf$3) for __2printf
+    tasks.o(i.vTaskDelay) refers to tasks.o(i.vTaskSuspendAll) for vTaskSuspendAll
+    tasks.o(i.vTaskDelay) refers to tasks.o(i.prvAddCurrentTaskToDelayedList) for prvAddCurrentTaskToDelayedList
+    tasks.o(i.vTaskDelay) refers to tasks.o(i.xTaskResumeAll) for xTaskResumeAll
+    tasks.o(i.vTaskDelay) refers to tasks.o(.data) for uxSchedulerSuspended
+    tasks.o(i.vTaskDelete) refers to port.o(i.vPortEnterCritical) for vPortEnterCritical
+    tasks.o(i.vTaskDelete) refers to list.o(i.uxListRemove) for uxListRemove
+    tasks.o(i.vTaskDelete) refers to list.o(i.vListInsertEnd) for vListInsertEnd
+    tasks.o(i.vTaskDelete) refers to tasks.o(i.prvResetNextTaskUnblockTime) for prvResetNextTaskUnblockTime
+    tasks.o(i.vTaskDelete) refers to port.o(i.vPortExitCritical) for vPortExitCritical
+    tasks.o(i.vTaskDelete) refers to tasks.o(i.prvDeleteTCB) for prvDeleteTCB
+    tasks.o(i.vTaskDelete) refers to printf3.o(i.__0printf$3) for __2printf
+    tasks.o(i.vTaskDelete) refers to tasks.o(.data) for pxCurrentTCB
+    tasks.o(i.vTaskDelete) refers to tasks.o(.bss) for pxReadyTasksLists
+    tasks.o(i.vTaskEndScheduler) refers to port.o(i.vPortEndScheduler) for vPortEndScheduler
+    tasks.o(i.vTaskEndScheduler) refers to tasks.o(.data) for xSchedulerRunning
+    tasks.o(i.vTaskGenericNotifyGiveFromISR) refers to printf3.o(i.__0printf$3) for __2printf
+    tasks.o(i.vTaskGenericNotifyGiveFromISR) refers to port.o(i.vPortValidateInterruptPriority) for vPortValidateInterruptPriority
+    tasks.o(i.vTaskGenericNotifyGiveFromISR) refers to tasks.o(.data) for uxSchedulerSuspended
+    tasks.o(i.vTaskGenericNotifyGiveFromISR) refers to tasks.o(.bss) for pxReadyTasksLists
+    tasks.o(i.vTaskGetInfo) refers to tasks.o(i.vTaskSuspendAll) for vTaskSuspendAll
+    tasks.o(i.vTaskGetInfo) refers to tasks.o(i.xTaskResumeAll) for xTaskResumeAll
+    tasks.o(i.vTaskGetInfo) refers to tasks.o(i.eTaskGetState) for eTaskGetState
+    tasks.o(i.vTaskGetInfo) refers to tasks.o(i.prvTaskCheckFreeStackSpace) for prvTaskCheckFreeStackSpace
+    tasks.o(i.vTaskGetInfo) refers to tasks.o(.data) for pxCurrentTCB
+    tasks.o(i.vTaskInternalSetTimeOutState) refers to tasks.o(.data) for xNumOfOverflows
+    tasks.o(i.vTaskList) refers to heap_4.o(i.pvPortMalloc) for pvPortMalloc
+    tasks.o(i.vTaskList) refers to tasks.o(i.uxTaskGetSystemState) for uxTaskGetSystemState
+    tasks.o(i.vTaskList) refers to tasks.o(i.prvWriteNameToBuffer) for prvWriteNameToBuffer
+    tasks.o(i.vTaskList) refers to printf3.o(i.__0sprintf$3) for __2sprintf
+    tasks.o(i.vTaskList) refers to strlen.o(.text) for strlen
+    tasks.o(i.vTaskList) refers to heap_4.o(i.vPortFree) for vPortFree
+    tasks.o(i.vTaskList) refers to tasks.o(.data) for uxCurrentNumberOfTasks
+    tasks.o(i.vTaskMissedYield) refers to tasks.o(.data) for xYieldPending
+    tasks.o(i.vTaskPlaceOnEventList) refers to printf3.o(i.__0printf$3) for __2printf
+    tasks.o(i.vTaskPlaceOnEventList) refers to list.o(i.vListInsert) for vListInsert
+    tasks.o(i.vTaskPlaceOnEventList) refers to tasks.o(i.prvAddCurrentTaskToDelayedList) for prvAddCurrentTaskToDelayedList
+    tasks.o(i.vTaskPlaceOnEventList) refers to tasks.o(.data) for pxCurrentTCB
+    tasks.o(i.vTaskPlaceOnEventListRestricted) refers to printf3.o(i.__0printf$3) for __2printf
+    tasks.o(i.vTaskPlaceOnEventListRestricted) refers to tasks.o(i.prvAddCurrentTaskToDelayedList) for prvAddCurrentTaskToDelayedList
+    tasks.o(i.vTaskPlaceOnEventListRestricted) refers to tasks.o(.data) for pxCurrentTCB
+    tasks.o(i.vTaskPlaceOnUnorderedEventList) refers to printf3.o(i.__0printf$3) for __2printf
+    tasks.o(i.vTaskPlaceOnUnorderedEventList) refers to tasks.o(i.prvAddCurrentTaskToDelayedList) for prvAddCurrentTaskToDelayedList
+    tasks.o(i.vTaskPlaceOnUnorderedEventList) refers to tasks.o(.data) for uxSchedulerSuspended
+    tasks.o(i.vTaskPriorityDisinheritAfterTimeout) refers to printf3.o(i.__0printf$3) for __2printf
+    tasks.o(i.vTaskPriorityDisinheritAfterTimeout) refers to list.o(i.uxListRemove) for uxListRemove
+    tasks.o(i.vTaskPriorityDisinheritAfterTimeout) refers to tasks.o(.data) for pxCurrentTCB
+    tasks.o(i.vTaskPriorityDisinheritAfterTimeout) refers to tasks.o(.bss) for pxReadyTasksLists
+    tasks.o(i.vTaskPrioritySet) refers to printf3.o(i.__0printf$3) for __2printf
+    tasks.o(i.vTaskPrioritySet) refers to port.o(i.vPortEnterCritical) for vPortEnterCritical
+    tasks.o(i.vTaskPrioritySet) refers to list.o(i.uxListRemove) for uxListRemove
+    tasks.o(i.vTaskPrioritySet) refers to port.o(i.vPortExitCritical) for vPortExitCritical
+    tasks.o(i.vTaskPrioritySet) refers to tasks.o(.data) for pxCurrentTCB
+    tasks.o(i.vTaskPrioritySet) refers to tasks.o(.bss) for pxReadyTasksLists
+    tasks.o(i.vTaskRemoveFromUnorderedEventList) refers to printf3.o(i.__0printf$3) for __2printf
+    tasks.o(i.vTaskRemoveFromUnorderedEventList) refers to tasks.o(.data) for uxSchedulerSuspended
+    tasks.o(i.vTaskRemoveFromUnorderedEventList) refers to tasks.o(.bss) for pxReadyTasksLists
+    tasks.o(i.vTaskResume) refers to printf3.o(i.__0printf$3) for __2printf
+    tasks.o(i.vTaskResume) refers to port.o(i.vPortEnterCritical) for vPortEnterCritical
+    tasks.o(i.vTaskResume) refers to tasks.o(i.prvTaskIsTaskSuspended) for prvTaskIsTaskSuspended
+    tasks.o(i.vTaskResume) refers to list.o(i.uxListRemove) for uxListRemove
+    tasks.o(i.vTaskResume) refers to port.o(i.vPortExitCritical) for vPortExitCritical
+    tasks.o(i.vTaskResume) refers to tasks.o(.data) for pxCurrentTCB
+    tasks.o(i.vTaskResume) refers to tasks.o(.bss) for pxReadyTasksLists
+    tasks.o(i.vTaskSetTimeOutState) refers to printf3.o(i.__0printf$3) for __2printf
+    tasks.o(i.vTaskSetTimeOutState) refers to port.o(i.vPortEnterCritical) for vPortEnterCritical
+    tasks.o(i.vTaskSetTimeOutState) refers to port.o(i.vPortExitCritical) for vPortExitCritical
+    tasks.o(i.vTaskSetTimeOutState) refers to tasks.o(.data) for xNumOfOverflows
+    tasks.o(i.vTaskStartScheduler) refers to tasks.o(i.xTaskCreate) for xTaskCreate
+    tasks.o(i.vTaskStartScheduler) refers to timers.o(i.xTimerCreateTimerTask) for xTimerCreateTimerTask
+    tasks.o(i.vTaskStartScheduler) refers to port.o(i.xPortStartScheduler) for xPortStartScheduler
+    tasks.o(i.vTaskStartScheduler) refers to printf3.o(i.__0printf$3) for __2printf
+    tasks.o(i.vTaskStartScheduler) refers to tasks.o(.data) for xIdleTaskHandle
+    tasks.o(i.vTaskStartScheduler) refers to tasks.o(i.prvIdleTask) for prvIdleTask
+    tasks.o(i.vTaskSuspend) refers to port.o(i.vPortEnterCritical) for vPortEnterCritical
+    tasks.o(i.vTaskSuspend) refers to list.o(i.uxListRemove) for uxListRemove
+    tasks.o(i.vTaskSuspend) refers to list.o(i.vListInsertEnd) for vListInsertEnd
+    tasks.o(i.vTaskSuspend) refers to port.o(i.vPortExitCritical) for vPortExitCritical
+    tasks.o(i.vTaskSuspend) refers to tasks.o(i.prvResetNextTaskUnblockTime) for prvResetNextTaskUnblockTime
+    tasks.o(i.vTaskSuspend) refers to printf3.o(i.__0printf$3) for __2printf
+    tasks.o(i.vTaskSuspend) refers to tasks.o(i.vTaskSwitchContext) for vTaskSwitchContext
+    tasks.o(i.vTaskSuspend) refers to tasks.o(.data) for pxCurrentTCB
+    tasks.o(i.vTaskSuspend) refers to tasks.o(.bss) for pxReadyTasksLists
+    tasks.o(i.vTaskSuspendAll) refers to tasks.o(.data) for uxSchedulerSuspended
+    tasks.o(i.vTaskSwitchContext) refers to printf3.o(i.__0printf$3) for __2printf
+    tasks.o(i.vTaskSwitchContext) refers to tasks.o(.data) for uxSchedulerSuspended
+    tasks.o(i.vTaskSwitchContext) refers to tasks.o(.bss) for pxReadyTasksLists
+    tasks.o(i.xTaskAbortDelay) refers to printf3.o(i.__0printf$3) for __2printf
+    tasks.o(i.xTaskAbortDelay) refers to tasks.o(i.vTaskSuspendAll) for vTaskSuspendAll
+    tasks.o(i.xTaskAbortDelay) refers to tasks.o(i.eTaskGetState) for eTaskGetState
+    tasks.o(i.xTaskAbortDelay) refers to list.o(i.uxListRemove) for uxListRemove
+    tasks.o(i.xTaskAbortDelay) refers to port.o(i.vPortEnterCritical) for vPortEnterCritical
+    tasks.o(i.xTaskAbortDelay) refers to port.o(i.vPortExitCritical) for vPortExitCritical
+    tasks.o(i.xTaskAbortDelay) refers to tasks.o(i.xTaskResumeAll) for xTaskResumeAll
+    tasks.o(i.xTaskAbortDelay) refers to tasks.o(.data) for uxTopReadyPriority
+    tasks.o(i.xTaskAbortDelay) refers to tasks.o(.bss) for pxReadyTasksLists
+    tasks.o(i.xTaskCatchUpTicks) refers to printf3.o(i.__0printf$3) for __2printf
+    tasks.o(i.xTaskCatchUpTicks) refers to tasks.o(i.vTaskSuspendAll) for vTaskSuspendAll
+    tasks.o(i.xTaskCatchUpTicks) refers to port.o(i.vPortEnterCritical) for vPortEnterCritical
+    tasks.o(i.xTaskCatchUpTicks) refers to port.o(i.vPortExitCritical) for vPortExitCritical
+    tasks.o(i.xTaskCatchUpTicks) refers to tasks.o(i.xTaskResumeAll) for xTaskResumeAll
+    tasks.o(i.xTaskCatchUpTicks) refers to tasks.o(.data) for uxSchedulerSuspended
+    tasks.o(i.xTaskCheckForTimeOut) refers to printf3.o(i.__0printf$3) for __2printf
+    tasks.o(i.xTaskCheckForTimeOut) refers to port.o(i.vPortEnterCritical) for vPortEnterCritical
+    tasks.o(i.xTaskCheckForTimeOut) refers to tasks.o(i.vTaskInternalSetTimeOutState) for vTaskInternalSetTimeOutState
+    tasks.o(i.xTaskCheckForTimeOut) refers to port.o(i.vPortExitCritical) for vPortExitCritical
+    tasks.o(i.xTaskCheckForTimeOut) refers to tasks.o(.data) for xTickCount
+    tasks.o(i.xTaskCreate) refers to heap_4.o(i.pvPortMalloc) for pvPortMalloc
+    tasks.o(i.xTaskCreate) refers to memseta.o(.text) for __aeabi_memclr4
+    tasks.o(i.xTaskCreate) refers to heap_4.o(i.vPortFree) for vPortFree
+    tasks.o(i.xTaskCreate) refers to tasks.o(i.prvInitialiseNewTask) for prvInitialiseNewTask
+    tasks.o(i.xTaskCreate) refers to tasks.o(i.prvAddNewTaskToReadyList) for prvAddNewTaskToReadyList
+    tasks.o(i.xTaskDelayUntil) refers to printf3.o(i.__0printf$3) for __2printf
+    tasks.o(i.xTaskDelayUntil) refers to tasks.o(i.vTaskSuspendAll) for vTaskSuspendAll
+    tasks.o(i.xTaskDelayUntil) refers to tasks.o(i.prvAddCurrentTaskToDelayedList) for prvAddCurrentTaskToDelayedList
+    tasks.o(i.xTaskDelayUntil) refers to tasks.o(i.xTaskResumeAll) for xTaskResumeAll
+    tasks.o(i.xTaskDelayUntil) refers to tasks.o(.data) for uxSchedulerSuspended
+    tasks.o(i.xTaskGenericNotify) refers to printf3.o(i.__0printf$3) for __2printf
+    tasks.o(i.xTaskGenericNotify) refers to port.o(i.vPortEnterCritical) for vPortEnterCritical
+    tasks.o(i.xTaskGenericNotify) refers to port.o(i.vPortExitCritical) for vPortExitCritical
+    tasks.o(i.xTaskGenericNotify) refers to tasks.o(.data) for xTickCount
+    tasks.o(i.xTaskGenericNotify) refers to tasks.o(.bss) for pxReadyTasksLists
+    tasks.o(i.xTaskGenericNotifyFromISR) refers to printf3.o(i.__0printf$3) for __2printf
+    tasks.o(i.xTaskGenericNotifyFromISR) refers to port.o(i.vPortValidateInterruptPriority) for vPortValidateInterruptPriority
+    tasks.o(i.xTaskGenericNotifyFromISR) refers to tasks.o(.data) for xTickCount
+    tasks.o(i.xTaskGenericNotifyFromISR) refers to tasks.o(.bss) for pxReadyTasksLists
+    tasks.o(i.xTaskGenericNotifyStateClear) refers to printf3.o(i.__0printf$3) for __2printf
+    tasks.o(i.xTaskGenericNotifyStateClear) refers to port.o(i.vPortEnterCritical) for vPortEnterCritical
+    tasks.o(i.xTaskGenericNotifyStateClear) refers to port.o(i.vPortExitCritical) for vPortExitCritical
+    tasks.o(i.xTaskGenericNotifyStateClear) refers to tasks.o(.data) for pxCurrentTCB
+    tasks.o(i.xTaskGenericNotifyWait) refers to printf3.o(i.__0printf$3) for __2printf
+    tasks.o(i.xTaskGenericNotifyWait) refers to port.o(i.vPortEnterCritical) for vPortEnterCritical
+    tasks.o(i.xTaskGenericNotifyWait) refers to tasks.o(i.prvAddCurrentTaskToDelayedList) for prvAddCurrentTaskToDelayedList
+    tasks.o(i.xTaskGenericNotifyWait) refers to port.o(i.vPortExitCritical) for vPortExitCritical
+    tasks.o(i.xTaskGenericNotifyWait) refers to tasks.o(.data) for pxCurrentTCB
+    tasks.o(i.xTaskGetCurrentTaskHandle) refers to tasks.o(.data) for pxCurrentTCB
+    tasks.o(i.xTaskGetHandle) refers to strlen.o(.text) for strlen
+    tasks.o(i.xTaskGetHandle) refers to printf3.o(i.__0printf$3) for __2printf
+    tasks.o(i.xTaskGetHandle) refers to tasks.o(i.vTaskSuspendAll) for vTaskSuspendAll
+    tasks.o(i.xTaskGetHandle) refers to tasks.o(i.prvSearchForNameWithinSingleList) for prvSearchForNameWithinSingleList
+    tasks.o(i.xTaskGetHandle) refers to tasks.o(i.xTaskResumeAll) for xTaskResumeAll
+    tasks.o(i.xTaskGetHandle) refers to tasks.o(.bss) for pxReadyTasksLists
+    tasks.o(i.xTaskGetHandle) refers to tasks.o(.data) for pxDelayedTaskList
+    tasks.o(i.xTaskGetIdleTaskHandle) refers to printf3.o(i.__0printf$3) for __2printf
+    tasks.o(i.xTaskGetIdleTaskHandle) refers to tasks.o(.data) for xIdleTaskHandle
+    tasks.o(i.xTaskGetSchedulerState) refers to tasks.o(.data) for xSchedulerRunning
+    tasks.o(i.xTaskGetTickCount) refers to tasks.o(.data) for xTickCount
+    tasks.o(i.xTaskGetTickCountFromISR) refers to port.o(i.vPortValidateInterruptPriority) for vPortValidateInterruptPriority
+    tasks.o(i.xTaskGetTickCountFromISR) refers to tasks.o(.data) for xTickCount
+    tasks.o(i.xTaskIncrementTick) refers to printf3.o(i.__0printf$3) for __2printf
+    tasks.o(i.xTaskIncrementTick) refers to tasks.o(i.prvResetNextTaskUnblockTime) for prvResetNextTaskUnblockTime
+    tasks.o(i.xTaskIncrementTick) refers to tasks.o(.data) for uxSchedulerSuspended
+    tasks.o(i.xTaskIncrementTick) refers to tasks.o(.bss) for pxReadyTasksLists
+    tasks.o(i.xTaskPriorityDisinherit) refers to printf3.o(i.__0printf$3) for __2printf
+    tasks.o(i.xTaskPriorityDisinherit) refers to list.o(i.uxListRemove) for uxListRemove
+    tasks.o(i.xTaskPriorityDisinherit) refers to tasks.o(.data) for pxCurrentTCB
+    tasks.o(i.xTaskPriorityDisinherit) refers to tasks.o(.bss) for pxReadyTasksLists
+    tasks.o(i.xTaskPriorityInherit) refers to list.o(i.uxListRemove) for uxListRemove
+    tasks.o(i.xTaskPriorityInherit) refers to tasks.o(.data) for pxCurrentTCB
+    tasks.o(i.xTaskPriorityInherit) refers to tasks.o(.bss) for pxReadyTasksLists
+    tasks.o(i.xTaskRemoveFromEventList) refers to printf3.o(i.__0printf$3) for __2printf
+    tasks.o(i.xTaskRemoveFromEventList) refers to tasks.o(.data) for uxSchedulerSuspended
+    tasks.o(i.xTaskRemoveFromEventList) refers to tasks.o(.bss) for pxReadyTasksLists
+    tasks.o(i.xTaskResumeAll) refers to printf3.o(i.__0printf$3) for __2printf
+    tasks.o(i.xTaskResumeAll) refers to port.o(i.vPortEnterCritical) for vPortEnterCritical
+    tasks.o(i.xTaskResumeAll) refers to tasks.o(i.prvResetNextTaskUnblockTime) for prvResetNextTaskUnblockTime
+    tasks.o(i.xTaskResumeAll) refers to tasks.o(i.xTaskIncrementTick) for xTaskIncrementTick
+    tasks.o(i.xTaskResumeAll) refers to port.o(i.vPortExitCritical) for vPortExitCritical
+    tasks.o(i.xTaskResumeAll) refers to tasks.o(.data) for uxSchedulerSuspended
+    tasks.o(i.xTaskResumeAll) refers to tasks.o(.bss) for xPendingReadyList
+    tasks.o(i.xTaskResumeFromISR) refers to printf3.o(i.__0printf$3) for __2printf
+    tasks.o(i.xTaskResumeFromISR) refers to port.o(i.vPortValidateInterruptPriority) for vPortValidateInterruptPriority
+    tasks.o(i.xTaskResumeFromISR) refers to tasks.o(i.prvTaskIsTaskSuspended) for prvTaskIsTaskSuspended
+    tasks.o(i.xTaskResumeFromISR) refers to list.o(i.uxListRemove) for uxListRemove
+    tasks.o(i.xTaskResumeFromISR) refers to list.o(i.vListInsertEnd) for vListInsertEnd
+    tasks.o(i.xTaskResumeFromISR) refers to tasks.o(.data) for uxSchedulerSuspended
+    tasks.o(i.xTaskResumeFromISR) refers to tasks.o(.bss) for pxReadyTasksLists
+    timers.o(i.pcTimerGetName) refers to printf3.o(i.__0printf$3) for __2printf
+    timers.o(i.prvCheckForValidListAndQueue) refers to port.o(i.vPortEnterCritical) for vPortEnterCritical
+    timers.o(i.prvCheckForValidListAndQueue) refers to list.o(i.vListInitialise) for vListInitialise
+    timers.o(i.prvCheckForValidListAndQueue) refers to queue.o(i.xQueueGenericCreate) for xQueueGenericCreate
+    timers.o(i.prvCheckForValidListAndQueue) refers to queue.o(i.vQueueAddToRegistry) for vQueueAddToRegistry
+    timers.o(i.prvCheckForValidListAndQueue) refers to port.o(i.vPortExitCritical) for vPortExitCritical
+    timers.o(i.prvCheckForValidListAndQueue) refers to timers.o(.data) for xTimerQueue
+    timers.o(i.prvCheckForValidListAndQueue) refers to timers.o(.bss) for xActiveTimerList1
+    timers.o(i.prvGetNextExpireTime) refers to timers.o(.data) for pxCurrentTimerList
+    timers.o(i.prvInitialiseNewTimer) refers to printf3.o(i.__0printf$3) for __2printf
+    timers.o(i.prvInitialiseNewTimer) refers to timers.o(i.prvCheckForValidListAndQueue) for prvCheckForValidListAndQueue
+    timers.o(i.prvInitialiseNewTimer) refers to list.o(i.vListInitialiseItem) for vListInitialiseItem
+    timers.o(i.prvInsertTimerInActiveList) refers to list.o(i.vListInsert) for vListInsert
+    timers.o(i.prvInsertTimerInActiveList) refers to timers.o(.data) for pxOverflowTimerList
+    timers.o(i.prvProcessExpiredTimer) refers to list.o(i.uxListRemove) for uxListRemove
+    timers.o(i.prvProcessExpiredTimer) refers to timers.o(i.prvReloadTimer) for prvReloadTimer
+    timers.o(i.prvProcessExpiredTimer) refers to timers.o(.data) for pxCurrentTimerList
+    timers.o(i.prvProcessReceivedCommands) refers to printf3.o(i.__0printf$3) for __2printf
+    timers.o(i.prvProcessReceivedCommands) refers to list.o(i.uxListRemove) for uxListRemove
+    timers.o(i.prvProcessReceivedCommands) refers to timers.o(i.prvSampleTimeNow) for prvSampleTimeNow
+    timers.o(i.prvProcessReceivedCommands) refers to timers.o(i.prvInsertTimerInActiveList) for prvInsertTimerInActiveList
+    timers.o(i.prvProcessReceivedCommands) refers to timers.o(i.prvReloadTimer) for prvReloadTimer
+    timers.o(i.prvProcessReceivedCommands) refers to heap_4.o(i.vPortFree) for vPortFree
+    timers.o(i.prvProcessReceivedCommands) refers to queue.o(i.xQueueReceive) for xQueueReceive
+    timers.o(i.prvProcessReceivedCommands) refers to timers.o(.data) for xTimerQueue
+    timers.o(i.prvProcessTimerOrBlockTask) refers to tasks.o(i.vTaskSuspendAll) for vTaskSuspendAll
+    timers.o(i.prvProcessTimerOrBlockTask) refers to timers.o(i.prvSampleTimeNow) for prvSampleTimeNow
+    timers.o(i.prvProcessTimerOrBlockTask) refers to tasks.o(i.xTaskResumeAll) for xTaskResumeAll
+    timers.o(i.prvProcessTimerOrBlockTask) refers to timers.o(i.prvProcessExpiredTimer) for prvProcessExpiredTimer
+    timers.o(i.prvProcessTimerOrBlockTask) refers to queue.o(i.vQueueWaitForMessageRestricted) for vQueueWaitForMessageRestricted
+    timers.o(i.prvProcessTimerOrBlockTask) refers to timers.o(.data) for pxOverflowTimerList
+    timers.o(i.prvReloadTimer) refers to timers.o(i.prvInsertTimerInActiveList) for prvInsertTimerInActiveList
+    timers.o(i.prvSampleTimeNow) refers to tasks.o(i.xTaskGetTickCount) for xTaskGetTickCount
+    timers.o(i.prvSampleTimeNow) refers to timers.o(i.prvSwitchTimerLists) for prvSwitchTimerLists
+    timers.o(i.prvSampleTimeNow) refers to timers.o(.data) for xLastTime
+    timers.o(i.prvSwitchTimerLists) refers to timers.o(i.prvProcessExpiredTimer) for prvProcessExpiredTimer
+    timers.o(i.prvSwitchTimerLists) refers to timers.o(.data) for pxCurrentTimerList
+    timers.o(i.prvTimerTask) refers to timers.o(i.prvGetNextExpireTime) for prvGetNextExpireTime
+    timers.o(i.prvTimerTask) refers to timers.o(i.prvProcessTimerOrBlockTask) for prvProcessTimerOrBlockTask
+    timers.o(i.prvTimerTask) refers to timers.o(i.prvProcessReceivedCommands) for prvProcessReceivedCommands
+    timers.o(i.pvTimerGetTimerID) refers to printf3.o(i.__0printf$3) for __2printf
+    timers.o(i.pvTimerGetTimerID) refers to port.o(i.vPortEnterCritical) for vPortEnterCritical
+    timers.o(i.pvTimerGetTimerID) refers to port.o(i.vPortExitCritical) for vPortExitCritical
+    timers.o(i.uxTimerGetReloadMode) refers to timers.o(i.xTimerGetReloadMode) for xTimerGetReloadMode
+    timers.o(i.vTimerSetReloadMode) refers to printf3.o(i.__0printf$3) for __2printf
+    timers.o(i.vTimerSetReloadMode) refers to port.o(i.vPortEnterCritical) for vPortEnterCritical
+    timers.o(i.vTimerSetReloadMode) refers to port.o(i.vPortExitCritical) for vPortExitCritical
+    timers.o(i.vTimerSetTimerID) refers to printf3.o(i.__0printf$3) for __2printf
+    timers.o(i.vTimerSetTimerID) refers to port.o(i.vPortEnterCritical) for vPortEnterCritical
+    timers.o(i.vTimerSetTimerID) refers to port.o(i.vPortExitCritical) for vPortExitCritical
+    timers.o(i.xTimerCreate) refers to heap_4.o(i.pvPortMalloc) for pvPortMalloc
+    timers.o(i.xTimerCreate) refers to timers.o(i.prvInitialiseNewTimer) for prvInitialiseNewTimer
+    timers.o(i.xTimerCreateTimerTask) refers to timers.o(i.prvCheckForValidListAndQueue) for prvCheckForValidListAndQueue
+    timers.o(i.xTimerCreateTimerTask) refers to tasks.o(i.xTaskCreate) for xTaskCreate
+    timers.o(i.xTimerCreateTimerTask) refers to printf3.o(i.__0printf$3) for __2printf
+    timers.o(i.xTimerCreateTimerTask) refers to timers.o(.data) for xTimerQueue
+    timers.o(i.xTimerCreateTimerTask) refers to timers.o(i.prvTimerTask) for prvTimerTask
+    timers.o(i.xTimerGenericCommand) refers to printf3.o(i.__0printf$3) for __2printf
+    timers.o(i.xTimerGenericCommand) refers to tasks.o(i.xTaskGetSchedulerState) for xTaskGetSchedulerState
+    timers.o(i.xTimerGenericCommand) refers to queue.o(i.xQueueGenericSend) for xQueueGenericSend
+    timers.o(i.xTimerGenericCommand) refers to queue.o(i.xQueueGenericSendFromISR) for xQueueGenericSendFromISR
+    timers.o(i.xTimerGenericCommand) refers to timers.o(.data) for xTimerQueue
+    timers.o(i.xTimerGetExpiryTime) refers to printf3.o(i.__0printf$3) for __2printf
+    timers.o(i.xTimerGetPeriod) refers to printf3.o(i.__0printf$3) for __2printf
+    timers.o(i.xTimerGetReloadMode) refers to printf3.o(i.__0printf$3) for __2printf
+    timers.o(i.xTimerGetReloadMode) refers to port.o(i.vPortEnterCritical) for vPortEnterCritical
+    timers.o(i.xTimerGetReloadMode) refers to port.o(i.vPortExitCritical) for vPortExitCritical
+    timers.o(i.xTimerGetTimerDaemonTaskHandle) refers to printf3.o(i.__0printf$3) for __2printf
+    timers.o(i.xTimerGetTimerDaemonTaskHandle) refers to timers.o(.data) for xTimerTaskHandle
+    timers.o(i.xTimerIsTimerActive) refers to printf3.o(i.__0printf$3) for __2printf
+    timers.o(i.xTimerIsTimerActive) refers to port.o(i.vPortEnterCritical) for vPortEnterCritical
+    timers.o(i.xTimerIsTimerActive) refers to port.o(i.vPortExitCritical) for vPortExitCritical
+    timers.o(i.xTimerPendFunctionCall) refers to printf3.o(i.__0printf$3) for __2printf
+    timers.o(i.xTimerPendFunctionCall) refers to queue.o(i.xQueueGenericSend) for xQueueGenericSend
+    timers.o(i.xTimerPendFunctionCall) refers to timers.o(.data) for xTimerQueue
+    timers.o(i.xTimerPendFunctionCallFromISR) refers to queue.o(i.xQueueGenericSendFromISR) for xQueueGenericSendFromISR
+    timers.o(i.xTimerPendFunctionCallFromISR) refers to timers.o(.data) for xTimerQueue
     entry.o(.ARM.Collect$$$$00000000) refers (Special) to entry10a.o(.ARM.Collect$$$$0000000D) for __rt_final_cpp
     entry.o(.ARM.Collect$$$$00000000) refers (Special) to entry11a.o(.ARM.Collect$$$$0000000F) for __rt_final_exit
     entry.o(.ARM.Collect$$$$00000000) refers (Special) to entry7b.o(.ARM.Collect$$$$00000008) for _main_clock
@@ -508,12 +1101,18 @@ Section Cross References
 
 Removing Unused input sections from the image.
 
+    Removing beep.o(i.beep_init), (52 bytes).
+    Removing beep.o(i.beep_off), (20 bytes).
+    Removing beep.o(i.beep_on), (20 bytes).
     Removing led.o(i.led_init), (92 bytes).
     Removing led.o(i.led_marquee), (60 bytes).
     Removing led.o(i.led_off), (36 bytes).
     Removing led.o(i.led_on), (36 bytes).
     Removing led.o(i.led_run), (34 bytes).
     Removing led.o(i.led_smart), (192 bytes).
+    Removing key.o(i.key_init), (44 bytes).
+    Removing key.o(i.key_scan), (160 bytes).
+    Removing key.o(.data), (1 bytes).
     Removing motor.o(i.DRV8833_Disable), (12 bytes).
     Removing motor.o(i.DRV8833_Enable), (12 bytes).
     Removing motor.o(i.DRV8833_IsFault), (20 bytes).
@@ -523,11 +1122,31 @@ Removing Unused input sections from the image.
     Removing motor.o(i.M1_Forward), (24 bytes).
     Removing motor.o(i.motor_init), (80 bytes).
     Removing usart1.o(i.USART1_RegisterRxCallback), (12 bytes).
+    Removing usart1.o(i.usart1_init), (176 bytes).
     Removing adc_temp.o(i.ADC_init), (120 bytes).
     Removing adc_temp.o(i.get_adc_value), (84 bytes).
+    Removing myspi.o(i.MySPI_Init), (104 bytes).
+    Removing myspi.o(i.MySPI_Start), (10 bytes).
+    Removing myspi.o(i.MySPI_Stop), (10 bytes).
+    Removing myspi.o(i.MySPI_SwapByte), (44 bytes).
+    Removing myspi.o(i.MySPI_W_MOSI), (20 bytes).
+    Removing myspi.o(i.MySPI_W_SCK), (20 bytes).
+    Removing myspi.o(i.MySPI_W_SS), (24 bytes).
+    Removing lcd.o(i.lcd_clear), (84 bytes).
+    Removing lcd.o(i.lcd_hard_reset), (40 bytes).
+    Removing lcd.o(i.lcd_init), (496 bytes).
     Removing lcd.o(i.lcd_off), (20 bytes).
+    Removing lcd.o(i.lcd_on), (20 bytes).
+    Removing lcd.o(i.lcd_set_window), (58 bytes).
     Removing lcd.o(i.lcd_show_dot), (24 bytes).
     Removing lcd.o(i.lcd_show_line), (64 bytes).
+    Removing lcd.o(i.lcd_show_picture), (66 bytes).
+    Removing lcd.o(i.lcd_write_bytes), (34 bytes).
+    Removing lcd.o(i.lcd_write_cmd), (24 bytes).
+    Removing lcd.o(i.lcd_write_data), (24 bytes).
+    Removing lcd.o(i.lcd_write_data16), (36 bytes).
+    Removing lcd.o(i.lcd_write_datan), (28 bytes).
+    Removing lcd.o(.bss), (15360 bytes).
     Removing jkey.o(i.jkey_init), (64 bytes).
     Removing jkey.o(i.jkey_scan), (732 bytes).
     Removing iic.o(i.IIC_Ack), (56 bytes).
@@ -550,7 +1169,9 @@ Removing Unused input sections from the image.
     Removing 24cxx.o(i.AT24CXX_WriteOneByte), (80 bytes).
     Removing servomotor.o(i.Servo_PWM_Init), (144 bytes).
     Removing exti.o(i.exti_init), (180 bytes).
+    Removing music.o(i.PlayMusic), (180 bytes).
     Removing music.o(i.PlayRhythm), (100 bytes).
+    Removing music.o(.data), (1 bytes).
     Removing startup_stm32f10x_hd.o(HEAP), (512 bytes).
     Removing stm32f10x_gpio.o(i.GPIO_AFIODeInit), (20 bytes).
     Removing stm32f10x_gpio.o(i.GPIO_DeInit), (200 bytes).
@@ -558,16 +1179,22 @@ Removing Unused input sections from the image.
     Removing stm32f10x_gpio.o(i.GPIO_EXTILineConfig), (64 bytes).
     Removing stm32f10x_gpio.o(i.GPIO_EventOutputCmd), (12 bytes).
     Removing stm32f10x_gpio.o(i.GPIO_EventOutputConfig), (32 bytes).
+    Removing stm32f10x_gpio.o(i.GPIO_Init), (278 bytes).
     Removing stm32f10x_gpio.o(i.GPIO_PinLockConfig), (18 bytes).
+    Removing stm32f10x_gpio.o(i.GPIO_PinRemapConfig), (144 bytes).
     Removing stm32f10x_gpio.o(i.GPIO_ReadInputData), (8 bytes).
     Removing stm32f10x_gpio.o(i.GPIO_ReadOutputData), (8 bytes).
     Removing stm32f10x_gpio.o(i.GPIO_ReadOutputDataBit), (18 bytes).
+    Removing stm32f10x_gpio.o(i.GPIO_ResetBits), (4 bytes).
+    Removing stm32f10x_gpio.o(i.GPIO_SetBits), (4 bytes).
     Removing stm32f10x_gpio.o(i.GPIO_StructInit), (16 bytes).
     Removing stm32f10x_gpio.o(i.GPIO_Write), (4 bytes).
+    Removing stm32f10x_gpio.o(i.GPIO_WriteBit), (10 bytes).
     Removing stm32f10x_rcc.o(i.RCC_ADCCLKConfig), (24 bytes).
     Removing stm32f10x_rcc.o(i.RCC_AHBPeriphClockCmd), (32 bytes).
     Removing stm32f10x_rcc.o(i.RCC_APB1PeriphClockCmd), (32 bytes).
     Removing stm32f10x_rcc.o(i.RCC_APB1PeriphResetCmd), (32 bytes).
+    Removing stm32f10x_rcc.o(i.RCC_APB2PeriphClockCmd), (32 bytes).
     Removing stm32f10x_rcc.o(i.RCC_APB2PeriphResetCmd), (32 bytes).
     Removing stm32f10x_rcc.o(i.RCC_AdjustHSICalibrationValue), (24 bytes).
     Removing stm32f10x_rcc.o(i.RCC_BackupResetCmd), (12 bytes).
@@ -575,6 +1202,7 @@ Removing Unused input sections from the image.
     Removing stm32f10x_rcc.o(i.RCC_ClearITPendingBit), (12 bytes).
     Removing stm32f10x_rcc.o(i.RCC_ClockSecuritySystemCmd), (12 bytes).
     Removing stm32f10x_rcc.o(i.RCC_DeInit), (76 bytes).
+    Removing stm32f10x_rcc.o(i.RCC_GetClocksFreq), (212 bytes).
     Removing stm32f10x_rcc.o(i.RCC_GetFlagStatus), (60 bytes).
     Removing stm32f10x_rcc.o(i.RCC_GetITStatus), (24 bytes).
     Removing stm32f10x_rcc.o(i.RCC_GetSYSCLKSource), (16 bytes).
@@ -594,14 +1222,22 @@ Removing Unused input sections from the image.
     Removing stm32f10x_rcc.o(i.RCC_SYSCLKConfig), (24 bytes).
     Removing stm32f10x_rcc.o(i.RCC_USBCLKConfig), (12 bytes).
     Removing stm32f10x_rcc.o(i.RCC_WaitForHSEStartUp), (56 bytes).
+    Removing stm32f10x_rcc.o(.data), (20 bytes).
+    Removing misc.o(i.NVIC_Init), (112 bytes).
+    Removing misc.o(i.NVIC_PriorityGroupConfig), (20 bytes).
     Removing misc.o(i.NVIC_SetVectorTable), (20 bytes).
     Removing misc.o(i.NVIC_SystemLPConfig), (32 bytes).
+    Removing misc.o(i.SysTick_CLKSourceConfig), (40 bytes).
+    Removing stm32f10x_usart.o(i.USART_ClearFlag), (18 bytes).
     Removing stm32f10x_usart.o(i.USART_ClearITPendingBit), (30 bytes).
     Removing stm32f10x_usart.o(i.USART_ClockInit), (34 bytes).
     Removing stm32f10x_usart.o(i.USART_ClockStructInit), (12 bytes).
+    Removing stm32f10x_usart.o(i.USART_Cmd), (24 bytes).
     Removing stm32f10x_usart.o(i.USART_DMACmd), (18 bytes).
     Removing stm32f10x_usart.o(i.USART_DeInit), (156 bytes).
     Removing stm32f10x_usart.o(i.USART_HalfDuplexCmd), (24 bytes).
+    Removing stm32f10x_usart.o(i.USART_ITConfig), (74 bytes).
+    Removing stm32f10x_usart.o(i.USART_Init), (216 bytes).
     Removing stm32f10x_usart.o(i.USART_IrDACmd), (24 bytes).
     Removing stm32f10x_usart.o(i.USART_IrDAConfig), (18 bytes).
     Removing stm32f10x_usart.o(i.USART_LINBreakDetectLengthConfig), (18 bytes).
@@ -808,6 +1444,205 @@ Removing Unused input sections from the image.
     Removing core_cm3.o(.emb_text), (32 bytes).
     Removing system_stm32f10x.o(i.SystemCoreClockUpdate), (164 bytes).
     Removing system_stm32f10x.o(.data), (20 bytes).
+    Removing systick.o(i.systick_init), (52 bytes).
+    Removing heap_4.o(i.prvHeapInit), (112 bytes).
+    Removing heap_4.o(i.prvInsertBlockIntoFreeList), (104 bytes).
+    Removing heap_4.o(i.pvPortCalloc), (54 bytes).
+    Removing heap_4.o(i.pvPortMalloc), (332 bytes).
+    Removing heap_4.o(i.vPortFree), (172 bytes).
+    Removing heap_4.o(i.vPortGetHeapStats), (128 bytes).
+    Removing heap_4.o(i.vPortInitialiseBlocks), (2 bytes).
+    Removing heap_4.o(i.xPortGetFreeHeapSize), (12 bytes).
+    Removing heap_4.o(i.xPortGetMinimumEverFreeHeapSize), (12 bytes).
+    Removing heap_4.o(.bss), (10240 bytes).
+    Removing heap_4.o(.data), (28 bytes).
+    Removing port.o(i.prvTaskExitError), (108 bytes).
+    Removing port.o(i.pxPortInitialiseStack), (36 bytes).
+    Removing port.o(i.vPortEndScheduler), (96 bytes).
+    Removing port.o(i.vPortEnterCritical), (132 bytes).
+    Removing port.o(i.vPortExitCritical), (108 bytes).
+    Removing port.o(i.vPortSetupTimerInterrupt), (40 bytes).
+    Removing port.o(i.vPortValidateInterruptPriority), (156 bytes).
+    Removing port.o(i.xPortStartScheduler), (316 bytes).
+    Removing port.o(.data), (12 bytes).
+    Removing event_groups.o(i.prvTestWaitCondition), (30 bytes).
+    Removing event_groups.o(i.uxEventGroupGetNumber), (14 bytes).
+    Removing event_groups.o(i.vEventGroupClearBitsCallback), (16 bytes).
+    Removing event_groups.o(i.vEventGroupDelete), (136 bytes).
+    Removing event_groups.o(i.vEventGroupSetBitsCallback), (16 bytes).
+    Removing event_groups.o(i.vEventGroupSetNumber), (4 bytes).
+    Removing event_groups.o(i.xEventGroupClearBits), (120 bytes).
+    Removing event_groups.o(i.xEventGroupClearBitsFromISR), (28 bytes).
+    Removing event_groups.o(i.xEventGroupCreate), (26 bytes).
+    Removing event_groups.o(i.xEventGroupGetBitsFromISR), (44 bytes).
+    Removing event_groups.o(i.xEventGroupSetBits), (236 bytes).
+    Removing event_groups.o(i.xEventGroupSetBitsFromISR), (36 bytes).
+    Removing event_groups.o(i.xEventGroupSync), (284 bytes).
+    Removing event_groups.o(i.xEventGroupWaitBits), (352 bytes).
+    Removing list.o(i.uxListRemove), (40 bytes).
+    Removing list.o(i.vListInitialise), (26 bytes).
+    Removing list.o(i.vListInitialiseItem), (6 bytes).
+    Removing list.o(i.vListInsert), (52 bytes).
+    Removing list.o(i.vListInsertEnd), (24 bytes).
+    Removing queue.o(i.pcQueueGetName), (100 bytes).
+    Removing queue.o(i.prvCopyDataFromQueue), (42 bytes).
+    Removing queue.o(i.prvCopyDataToQueue), (126 bytes).
+    Removing queue.o(i.prvGetDisinheritPriorityAfterTimeout), (20 bytes).
+    Removing queue.o(i.prvInitialiseMutex), (30 bytes).
+    Removing queue.o(i.prvInitialiseNewQueue), (46 bytes).
+    Removing queue.o(i.prvIsQueueEmpty), (26 bytes).
+    Removing queue.o(i.prvIsQueueFull), (30 bytes).
+    Removing queue.o(i.prvNotifyQueueSetContainer), (196 bytes).
+    Removing queue.o(i.prvUnlockQueue), (144 bytes).
+    Removing queue.o(i.ucQueueGetQueueType), (8 bytes).
+    Removing queue.o(i.uxQueueGetQueueNumber), (6 bytes).
+    Removing queue.o(i.uxQueueMessagesWaiting), (72 bytes).
+    Removing queue.o(i.uxQueueMessagesWaitingFromISR), (68 bytes).
+    Removing queue.o(i.uxQueueSpacesAvailable), (80 bytes).
+    Removing queue.o(i.vQueueAddToRegistry), (128 bytes).
+    Removing queue.o(i.vQueueDelete), (76 bytes).
+    Removing queue.o(i.vQueueSetQueueNumber), (4 bytes).
+    Removing queue.o(i.vQueueUnregisterQueue), (104 bytes).
+    Removing queue.o(i.vQueueWaitForMessageRestricted), (74 bytes).
+    Removing queue.o(i.xQueueAddToSet), (38 bytes).
+    Removing queue.o(i.xQueueCreateCountingSemaphore), (92 bytes).
+    Removing queue.o(i.xQueueCreateMutex), (34 bytes).
+    Removing queue.o(i.xQueueCreateSet), (20 bytes).
+    Removing queue.o(i.xQueueGenericCreate), (132 bytes).
+    Removing queue.o(i.xQueueGenericReset), (240 bytes).
+    Removing queue.o(i.xQueueGenericSend), (472 bytes).
+    Removing queue.o(i.xQueueGenericSendFromISR), (328 bytes).
+    Removing queue.o(i.xQueueGiveFromISR), (288 bytes).
+    Removing queue.o(i.xQueueGiveMutexRecursive), (104 bytes).
+    Removing queue.o(i.xQueueIsQueueEmptyFromISR), (76 bytes).
+    Removing queue.o(i.xQueueIsQueueFullFromISR), (80 bytes).
+    Removing queue.o(i.xQueuePeek), (376 bytes).
+    Removing queue.o(i.xQueuePeekFromISR), (188 bytes).
+    Removing queue.o(i.xQueueReceive), (372 bytes).
+    Removing queue.o(i.xQueueReceiveFromISR), (264 bytes).
+    Removing queue.o(i.xQueueRemoveFromSet), (48 bytes).
+    Removing queue.o(i.xQueueSelectFromSet), (24 bytes).
+    Removing queue.o(i.xQueueSelectFromSetFromISR), (22 bytes).
+    Removing queue.o(i.xQueueSemaphoreTake), (412 bytes).
+    Removing queue.o(i.xQueueTakeMutexRecursive), (108 bytes).
+    Removing queue.o(.bss), (64 bytes).
+    Removing stream_buffer.o(i.prvBytesInBuffer), (24 bytes).
+    Removing stream_buffer.o(i.prvInitialiseNewStreamBuffer), (128 bytes).
+    Removing stream_buffer.o(i.prvReadBytesFromBuffer), (200 bytes).
+    Removing stream_buffer.o(i.prvReadMessageFromBuffer), (90 bytes).
+    Removing stream_buffer.o(i.prvWriteBytesToBuffer), (204 bytes).
+    Removing stream_buffer.o(i.prvWriteMessageToBuffer), (164 bytes).
+    Removing stream_buffer.o(i.ucStreamBufferGetStreamBufferType), (10 bytes).
+    Removing stream_buffer.o(i.uxStreamBufferGetStreamBufferNumber), (6 bytes).
+    Removing stream_buffer.o(i.vStreamBufferDelete), (96 bytes).
+    Removing stream_buffer.o(i.vStreamBufferSetStreamBufferNumber), (4 bytes).
+    Removing stream_buffer.o(i.xStreamBufferBytesAvailable), (80 bytes).
+    Removing stream_buffer.o(i.xStreamBufferGenericCreate), (204 bytes).
+    Removing stream_buffer.o(i.xStreamBufferIsEmpty), (92 bytes).
+    Removing stream_buffer.o(i.xStreamBufferIsFull), (108 bytes).
+    Removing stream_buffer.o(i.xStreamBufferNextMessageLengthBytes), (136 bytes).
+    Removing stream_buffer.o(i.xStreamBufferReceive), (280 bytes).
+    Removing stream_buffer.o(i.xStreamBufferReceiveCompletedFromISR), (144 bytes).
+    Removing stream_buffer.o(i.xStreamBufferReceiveFromISR), (212 bytes).
+    Removing stream_buffer.o(i.xStreamBufferReset), (124 bytes).
+    Removing stream_buffer.o(i.xStreamBufferSend), (356 bytes).
+    Removing stream_buffer.o(i.xStreamBufferSendCompletedFromISR), (144 bytes).
+    Removing stream_buffer.o(i.xStreamBufferSendFromISR), (216 bytes).
+    Removing stream_buffer.o(i.xStreamBufferSetTriggerLevel), (96 bytes).
+    Removing stream_buffer.o(i.xStreamBufferSpacesAvailable), (108 bytes).
+    Removing tasks.o(i.eTaskGetState), (192 bytes).
+    Removing tasks.o(i.pcTaskGetName), (80 bytes).
+    Removing tasks.o(i.prvAddCurrentTaskToDelayedList), (204 bytes).
+    Removing tasks.o(i.prvAddNewTaskToReadyList), (236 bytes).
+    Removing tasks.o(i.prvCheckTasksWaitingTermination), (72 bytes).
+    Removing tasks.o(i.prvDeleteTCB), (18 bytes).
+    Removing tasks.o(i.prvIdleTask), (40 bytes).
+    Removing tasks.o(i.prvInitialiseNewTask), (224 bytes).
+    Removing tasks.o(i.prvInitialiseTaskLists), (104 bytes).
+    Removing tasks.o(i.prvListTasksWithinSingleList), (106 bytes).
+    Removing tasks.o(i.prvSearchForNameWithinSingleList), (176 bytes).
+    Removing tasks.o(i.prvTaskCheckFreeStackSpace), (22 bytes).
+    Removing tasks.o(i.prvTaskIsTaskSuspended), (120 bytes).
+    Removing tasks.o(i.prvWriteNameToBuffer), (42 bytes).
+    Removing tasks.o(i.pvTaskIncrementMutexHeldCount), (32 bytes).
+    Removing tasks.o(i.ulTaskGenericNotifyTake), (200 bytes).
+    Removing tasks.o(i.ulTaskGenericNotifyValueClear), (64 bytes).
+    Removing tasks.o(i.uxTaskGetNumberOfTasks), (12 bytes).
+    Removing tasks.o(i.uxTaskGetStackHighWaterMark), (40 bytes).
+    Removing tasks.o(i.uxTaskGetSystemState), (176 bytes).
+    Removing tasks.o(i.uxTaskGetTaskNumber), (14 bytes).
+    Removing tasks.o(i.uxTaskPriorityGet), (36 bytes).
+    Removing tasks.o(i.uxTaskPriorityGetFromISR), (68 bytes).
+    Removing tasks.o(i.uxTaskResetEventItemValue), (28 bytes).
+    Removing tasks.o(i.vTaskDelay), (120 bytes).
+    Removing tasks.o(i.vTaskDelete), (280 bytes).
+    Removing tasks.o(i.vTaskEndScheduler), (36 bytes).
+    Removing tasks.o(i.vTaskGenericNotifyGiveFromISR), (408 bytes).
+    Removing tasks.o(i.vTaskGetInfo), (132 bytes).
+    Removing tasks.o(i.vTaskInternalSetTimeOutState), (24 bytes).
+    Removing tasks.o(i.vTaskList), (220 bytes).
+    Removing tasks.o(i.vTaskMissedYield), (12 bytes).
+    Removing tasks.o(i.vTaskPlaceOnEventList), (88 bytes).
+    Removing tasks.o(i.vTaskPlaceOnEventListRestricted), (128 bytes).
+    Removing tasks.o(i.vTaskPlaceOnUnorderedEventList), (164 bytes).
+    Removing tasks.o(i.vTaskPriorityDisinheritAfterTimeout), (300 bytes).
+    Removing tasks.o(i.vTaskPrioritySet), (360 bytes).
+    Removing tasks.o(i.vTaskRemoveFromUnorderedEventList), (292 bytes).
+    Removing tasks.o(i.vTaskResume), (228 bytes).
+    Removing tasks.o(i.vTaskSetTaskNumber), (8 bytes).
+    Removing tasks.o(i.vTaskSetTimeOutState), (88 bytes).
+    Removing tasks.o(i.vTaskStartScheduler), (184 bytes).
+    Removing tasks.o(i.vTaskSuspend), (288 bytes).
+    Removing tasks.o(i.vTaskSuspendAll), (16 bytes).
+    Removing tasks.o(i.xTaskAbortDelay), (240 bytes).
+    Removing tasks.o(i.xTaskCatchUpTicks), (112 bytes).
+    Removing tasks.o(i.xTaskCheckForTimeOut), (192 bytes).
+    Removing tasks.o(i.xTaskCreate), (104 bytes).
+    Removing tasks.o(i.xTaskDelayUntil), (224 bytes).
+    Removing tasks.o(i.xTaskGenericNotify), (464 bytes).
+    Removing tasks.o(i.xTaskGenericNotifyFromISR), (548 bytes).
+    Removing tasks.o(i.xTaskGenericNotifyStateClear), (124 bytes).
+    Removing tasks.o(i.xTaskGenericNotifyWait), (236 bytes).
+    Removing tasks.o(i.xTaskGetCurrentTaskHandle), (12 bytes).
+    Removing tasks.o(i.xTaskGetHandle), (192 bytes).
+    Removing tasks.o(i.xTaskGetIdleTaskHandle), (80 bytes).
+    Removing tasks.o(i.xTaskGetTickCount), (12 bytes).
+    Removing tasks.o(i.xTaskGetTickCountFromISR), (20 bytes).
+    Removing tasks.o(i.xTaskPriorityDisinherit), (260 bytes).
+    Removing tasks.o(i.xTaskPriorityInherit), (236 bytes).
+    Removing tasks.o(i.xTaskRemoveFromEventList), (320 bytes).
+    Removing tasks.o(i.xTaskResumeAll), (404 bytes).
+    Removing tasks.o(i.xTaskResumeFromISR), (272 bytes).
+    Removing timers.o(i.pcTimerGetName), (68 bytes).
+    Removing timers.o(i.prvCheckForValidListAndQueue), (100 bytes).
+    Removing timers.o(i.prvGetNextExpireTime), (40 bytes).
+    Removing timers.o(i.prvInitialiseNewTimer), (124 bytes).
+    Removing timers.o(i.prvInsertTimerInActiveList), (88 bytes).
+    Removing timers.o(i.prvProcessExpiredTimer), (68 bytes).
+    Removing timers.o(i.prvProcessReceivedCommands), (356 bytes).
+    Removing timers.o(i.prvProcessTimerOrBlockTask), (116 bytes).
+    Removing timers.o(i.prvReloadTimer), (40 bytes).
+    Removing timers.o(i.prvSampleTimeNow), (44 bytes).
+    Removing timers.o(i.prvSwitchTimerLists), (68 bytes).
+    Removing timers.o(i.prvTimerTask), (26 bytes).
+    Removing timers.o(i.pvTimerGetTimerID), (80 bytes).
+    Removing timers.o(i.uxTimerGetReloadMode), (12 bytes).
+    Removing timers.o(i.uxTimerGetTimerNumber), (6 bytes).
+    Removing timers.o(i.vTimerSetReloadMode), (104 bytes).
+    Removing timers.o(i.vTimerSetTimerID), (80 bytes).
+    Removing timers.o(i.vTimerSetTimerNumber), (4 bytes).
+    Removing timers.o(i.xTimerCreate), (54 bytes).
+    Removing timers.o(i.xTimerCreateTimerTask), (120 bytes).
+    Removing timers.o(i.xTimerGenericCommand), (168 bytes).
+    Removing timers.o(i.xTimerGetExpiryTime), (72 bytes).
+    Removing timers.o(i.xTimerGetPeriod), (68 bytes).
+    Removing timers.o(i.xTimerGetReloadMode), (92 bytes).
+    Removing timers.o(i.xTimerGetTimerDaemonTaskHandle), (84 bytes).
+    Removing timers.o(i.xTimerIsTimerActive), (92 bytes).
+    Removing timers.o(i.xTimerPendFunctionCall), (116 bytes).
+    Removing timers.o(i.xTimerPendFunctionCallFromISR), (52 bytes).
+    Removing timers.o(.bss), (40 bytes).
+    Removing timers.o(.data), (20 bytes).
     Removing dadd.o(.text), (334 bytes).
     Removing dmul.o(.text), (228 bytes).
     Removing ddiv.o(.text), (222 bytes).
@@ -815,7 +1650,7 @@ Removing Unused input sections from the image.
     Removing cdrcmple.o(.text), (48 bytes).
     Removing depilogue.o(.text), (186 bytes).
 
-306 unused section(s) (total 13846 bytes) removed from the image.
+548 unused section(s) (total 66476 bytes) removed from the image.
 
 ==============================================================================
 
@@ -825,36 +1660,43 @@ Image Symbol Table
 
     Symbol Name                              Value     Ov Type        Size  Object(Section)
 
-    ../clib/microlib/division.c              0x00000000   Number         0  uldiv.o ABSOLUTE
     ../clib/microlib/division.c              0x00000000   Number         0  uidiv.o ABSOLUTE
-    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry11b.o ABSOLUTE
-    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry10a.o ABSOLUTE
+    ../clib/microlib/division.c              0x00000000   Number         0  uldiv.o ABSOLUTE
     ../clib/microlib/init/entry.s            0x00000000   Number         0  entry10b.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry10a.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry5.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry9b.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry7a.o ABSOLUTE
     ../clib/microlib/init/entry.s            0x00000000   Number         0  entry8b.o ABSOLUTE
     ../clib/microlib/init/entry.s            0x00000000   Number         0  entry.o ABSOLUTE
-    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry11a.o ABSOLUTE
-    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry2.o ABSOLUTE
-    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry5.o ABSOLUTE
-    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry7a.o ABSOLUTE
     ../clib/microlib/init/entry.s            0x00000000   Number         0  entry7b.o ABSOLUTE
     ../clib/microlib/init/entry.s            0x00000000   Number         0  entry8a.o ABSOLUTE
     ../clib/microlib/init/entry.s            0x00000000   Number         0  entry9a.o ABSOLUTE
-    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry9b.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry2.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry11a.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry11b.o ABSOLUTE
     ../clib/microlib/longlong.c              0x00000000   Number         0  llshl.o ABSOLUTE
-    ../clib/microlib/longlong.c              0x00000000   Number         0  llsshr.o ABSOLUTE
     ../clib/microlib/longlong.c              0x00000000   Number         0  llushr.o ABSOLUTE
-    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf1.o ABSOLUTE
-    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf2.o ABSOLUTE
+    ../clib/microlib/longlong.c              0x00000000   Number         0  llsshr.o ABSOLUTE
+    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printfb.o ABSOLUTE
     ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf0.o ABSOLUTE
     ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf4.o ABSOLUTE
-    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf3.o ABSOLUTE
-    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf6.o ABSOLUTE
-    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printfb.o ABSOLUTE
-    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printfa.o ABSOLUTE
-    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf8.o ABSOLUTE
-    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf7.o ABSOLUTE
     ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf5.o ABSOLUTE
+    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf6.o ABSOLUTE
+    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf7.o ABSOLUTE
+    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf8.o ABSOLUTE
+    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printfa.o ABSOLUTE
+    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf2.o ABSOLUTE
+    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf1.o ABSOLUTE
+    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf3.o ABSOLUTE
+    ../clib/microlib/printf/stubs.s          0x00000000   Number         0  stubs.o ABSOLUTE
     ../clib/microlib/stdio/streams.c         0x00000000   Number         0  stdout.o ABSOLUTE
+    ../clib/microlib/string/memcpy.c         0x00000000   Number         0  memcpya.o ABSOLUTE
+    ../clib/microlib/string/memcpy.c         0x00000000   Number         0  memcpyb.o ABSOLUTE
+    ../clib/microlib/string/memset.c         0x00000000   Number         0  memset.o ABSOLUTE
+    ../clib/microlib/string/memset.c         0x00000000   Number         0  memseta.o ABSOLUTE
+    ../clib/microlib/string/strcpy.c         0x00000000   Number         0  strcpy.o ABSOLUTE
+    ../clib/microlib/string/strlen.c         0x00000000   Number         0  strlen.o ABSOLUTE
     ../clib/microlib/stubs.s                 0x00000000   Number         0  iusefp.o ABSOLUTE
     ../fplib/microlib/fpadd.c                0x00000000   Number         0  dadd.o ABSOLUTE
     ../fplib/microlib/fpdiv.c                0x00000000   Number         0  ddiv.o ABSOLUTE
@@ -875,6 +1717,16 @@ Image Symbol Table
     App\music.c                              0x00000000   Number         0  music.o ABSOLUTE
     App\servoMotor.c                         0x00000000   Number         0  servomotor.o ABSOLUTE
     App\usart1.c                             0x00000000   Number         0  usart1.o ABSOLUTE
+    FreeRTOS\\portable\\RVDS\\ARM_CM3\\port.c 0x00000000   Number         0  port.o ABSOLUTE
+    FreeRTOS\portable\MemMang\heap_4.c       0x00000000   Number         0  heap_4.o ABSOLUTE
+    FreeRTOS\portable\RVDS\ARM_CM3\port.c    0x00000000   Number         0  port.o ABSOLUTE
+    FreeRTOS\source\croutine.c               0x00000000   Number         0  croutine.o ABSOLUTE
+    FreeRTOS\source\event_groups.c           0x00000000   Number         0  event_groups.o ABSOLUTE
+    FreeRTOS\source\list.c                   0x00000000   Number         0  list.o ABSOLUTE
+    FreeRTOS\source\queue.c                  0x00000000   Number         0  queue.o ABSOLUTE
+    FreeRTOS\source\stream_buffer.c          0x00000000   Number         0  stream_buffer.o ABSOLUTE
+    FreeRTOS\source\tasks.c                  0x00000000   Number         0  tasks.o ABSOLUTE
+    FreeRTOS\source\timers.c                 0x00000000   Number         0  timers.o ABSOLUTE
     Libraries\CMSIS\core_cm3.c               0x00000000   Number         0  core_cm3.o ABSOLUTE
     Libraries\CMSIS\startup_stm32f10x_hd.s   0x00000000   Number         0  startup_stm32f10x_hd.o ABSOLUTE
     Libraries\CMSIS\system_stm32f10x.c       0x00000000   Number         0  system_stm32f10x.o ABSOLUTE
@@ -906,101 +1758,79 @@ Image Symbol Table
     .ARM.Collect$$$$0000000F                 0x08000140   Section        0  entry11a.o(.ARM.Collect$$$$0000000F)
     .ARM.Collect$$$$00002712                 0x08000140   Section        4  entry2.o(.ARM.Collect$$$$00002712)
     __lit__00000000                          0x08000140   Data           4  entry2.o(.ARM.Collect$$$$00002712)
-    .text                                    0x08000144   Section       36  startup_stm32f10x_hd.o(.text)
-    .text                                    0x08000168   Section       36  init.o(.text)
-    i.BusFault_Handler                       0x0800018c   Section        0  stm32f10x_it.o(i.BusFault_Handler)
-    i.DebugMon_Handler                       0x08000190   Section        0  stm32f10x_it.o(i.DebugMon_Handler)
-    i.EXTI15_10_IRQHandler                   0x08000194   Section        0  exti.o(i.EXTI15_10_IRQHandler)
-    i.EXTI9_5_IRQHandler                     0x080001dc   Section        0  exti.o(i.EXTI9_5_IRQHandler)
-    i.EXTI_ClearITPendingBit                 0x08000288   Section        0  stm32f10x_exti.o(i.EXTI_ClearITPendingBit)
-    i.EXTI_GetITStatus                       0x08000294   Section        0  stm32f10x_exti.o(i.EXTI_GetITStatus)
-    i.GPIO_Init                              0x080002bc   Section        0  stm32f10x_gpio.o(i.GPIO_Init)
-    i.GPIO_PinRemapConfig                    0x080003d4   Section        0  stm32f10x_gpio.o(i.GPIO_PinRemapConfig)
-    i.GPIO_ReadInputDataBit                  0x08000464   Section        0  stm32f10x_gpio.o(i.GPIO_ReadInputDataBit)
-    i.GPIO_ResetBits                         0x08000476   Section        0  stm32f10x_gpio.o(i.GPIO_ResetBits)
-    i.GPIO_SetBits                           0x0800047a   Section        0  stm32f10x_gpio.o(i.GPIO_SetBits)
-    i.GPIO_WriteBit                          0x0800047e   Section        0  stm32f10x_gpio.o(i.GPIO_WriteBit)
-    i.HardFault_Handler                      0x08000488   Section        0  stm32f10x_it.o(i.HardFault_Handler)
-    i.MemManage_Handler                      0x0800048c   Section        0  stm32f10x_it.o(i.MemManage_Handler)
-    i.MySPI_Init                             0x08000490   Section        0  myspi.o(i.MySPI_Init)
-    i.MySPI_Start                            0x080004f8   Section        0  myspi.o(i.MySPI_Start)
-    i.MySPI_Stop                             0x08000502   Section        0  myspi.o(i.MySPI_Stop)
-    i.MySPI_SwapByte                         0x0800050c   Section        0  myspi.o(i.MySPI_SwapByte)
-    i.MySPI_W_MOSI                           0x08000538   Section        0  myspi.o(i.MySPI_W_MOSI)
-    i.MySPI_W_SCK                            0x0800054c   Section        0  myspi.o(i.MySPI_W_SCK)
-    i.MySPI_W_SS                             0x08000560   Section        0  myspi.o(i.MySPI_W_SS)
-    i.NMI_Handler                            0x08000578   Section        0  stm32f10x_it.o(i.NMI_Handler)
-    i.NVIC_Init                              0x0800057c   Section        0  misc.o(i.NVIC_Init)
-    i.NVIC_PriorityGroupConfig               0x080005ec   Section        0  misc.o(i.NVIC_PriorityGroupConfig)
-    i.PendSV_Handler                         0x08000600   Section        0  stm32f10x_it.o(i.PendSV_Handler)
-    i.PlayMusic                              0x08000604   Section        0  music.o(i.PlayMusic)
-    i.RCC_APB2PeriphClockCmd                 0x080006b8   Section        0  stm32f10x_rcc.o(i.RCC_APB2PeriphClockCmd)
-    i.RCC_GetClocksFreq                      0x080006d8   Section        0  stm32f10x_rcc.o(i.RCC_GetClocksFreq)
-    i.SVC_Handler                            0x080007ac   Section        0  stm32f10x_it.o(i.SVC_Handler)
-    i.Servo_SetAngle                         0x080007ae   Section        0  servomotor.o(i.Servo_SetAngle)
-    i.SetSysClock                            0x080007d6   Section        0  system_stm32f10x.o(i.SetSysClock)
-    SetSysClock                              0x080007d7   Thumb Code     8  system_stm32f10x.o(i.SetSysClock)
-    i.SetSysClockTo72                        0x080007e0   Section        0  system_stm32f10x.o(i.SetSysClockTo72)
-    SetSysClockTo72                          0x080007e1   Thumb Code   214  system_stm32f10x.o(i.SetSysClockTo72)
-    i.SysTick_CLKSourceConfig                0x080008c0   Section        0  misc.o(i.SysTick_CLKSourceConfig)
-    i.SysTick_Handler                        0x080008e8   Section        0  stm32f10x_it.o(i.SysTick_Handler)
-    i.SystemInit                             0x080008ec   Section        0  system_stm32f10x.o(i.SystemInit)
-    i.TIM_SetCompare3                        0x0800094c   Section        0  stm32f10x_tim.o(i.TIM_SetCompare3)
-    i.USART1_IRQHandler                      0x08000950   Section        0  usart1.o(i.USART1_IRQHandler)
-    i.USART_ClearFlag                        0x08000a00   Section        0  stm32f10x_usart.o(i.USART_ClearFlag)
-    i.USART_Cmd                              0x08000a12   Section        0  stm32f10x_usart.o(i.USART_Cmd)
-    i.USART_GetFlagStatus                    0x08000a2a   Section        0  stm32f10x_usart.o(i.USART_GetFlagStatus)
-    i.USART_GetITStatus                      0x08000a44   Section        0  stm32f10x_usart.o(i.USART_GetITStatus)
-    i.USART_ITConfig                         0x08000a98   Section        0  stm32f10x_usart.o(i.USART_ITConfig)
-    i.USART_Init                             0x08000ae4   Section        0  stm32f10x_usart.o(i.USART_Init)
-    i.USART_ReceiveData                      0x08000bbc   Section        0  stm32f10x_usart.o(i.USART_ReceiveData)
-    i.USART_SendData                         0x08000bc6   Section        0  stm32f10x_usart.o(i.USART_SendData)
-    i.UsageFault_Handler                     0x08000bce   Section        0  stm32f10x_it.o(i.UsageFault_Handler)
-    i.__0printf$bare                         0x08000bd4   Section        0  printfb.o(i.__0printf$bare)
-    i.__scatterload_copy                     0x08000be4   Section       14  handlers.o(i.__scatterload_copy)
-    i.__scatterload_null                     0x08000bf2   Section        2  handlers.o(i.__scatterload_null)
-    i.__scatterload_zeroinit                 0x08000bf4   Section       14  handlers.o(i.__scatterload_zeroinit)
-    i._printf_core                           0x08000c02   Section        0  printfb.o(i._printf_core)
-    _printf_core                             0x08000c03   Thumb Code    34  printfb.o(i._printf_core)
-    i.beep_init                              0x08000c24   Section        0  beep.o(i.beep_init)
-    i.beep_off                               0x08000c58   Section        0  beep.o(i.beep_off)
-    i.beep_on                                0x08000c6c   Section        0  beep.o(i.beep_on)
-    i.delay_ms                               0x08000c80   Section        0  systick.o(i.delay_ms)
-    i.delay_us                               0x08000c9c   Section        0  systick.o(i.delay_us)
-    i.fputc                                  0x08000ce8   Section        0  usart1.o(i.fputc)
-    i.key_init                               0x08000d0c   Section        0  key.o(i.key_init)
-    i.key_scan                               0x08000d38   Section        0  key.o(i.key_scan)
-    i.lcd_clear                              0x08000dd8   Section        0  lcd.o(i.lcd_clear)
-    i.lcd_hard_reset                         0x08000e2c   Section        0  lcd.o(i.lcd_hard_reset)
-    i.lcd_init                               0x08000e54   Section        0  lcd.o(i.lcd_init)
-    i.lcd_on                                 0x08001044   Section        0  lcd.o(i.lcd_on)
-    i.lcd_set_window                         0x08001058   Section        0  lcd.o(i.lcd_set_window)
-    i.lcd_show_picture                       0x08001092   Section        0  lcd.o(i.lcd_show_picture)
-    i.lcd_write_bytes                        0x080010d4   Section        0  lcd.o(i.lcd_write_bytes)
-    lcd_write_bytes                          0x080010d5   Thumb Code    34  lcd.o(i.lcd_write_bytes)
-    i.lcd_write_cmd                          0x080010f8   Section        0  lcd.o(i.lcd_write_cmd)
-    i.lcd_write_data                         0x08001110   Section        0  lcd.o(i.lcd_write_data)
-    i.lcd_write_data16                       0x08001128   Section        0  lcd.o(i.lcd_write_data16)
-    i.lcd_write_datan                        0x0800114c   Section        0  lcd.o(i.lcd_write_datan)
-    i.main                                   0x08001168   Section        0  main.o(i.main)
-    i.systick_init                           0x080011d8   Section        0  systick.o(i.systick_init)
-    i.usart1_init                            0x0800120c   Section        0  usart1.o(i.usart1_init)
-    .constdata                               0x080012bc   Section    308312  main.o(.constdata)
-    .data                                    0x20000000   Section        1  key.o(.data)
-    flag                                     0x20000000   Data           1  key.o(.data)
-    .data                                    0x20000004   Section        8  usart1.o(.data)
-    .data                                    0x2000000c   Section        1  music.o(.data)
-    .data                                    0x2000000d   Section       20  stm32f10x_rcc.o(.data)
-    APBAHBPrescTable                         0x2000000d   Data          16  stm32f10x_rcc.o(.data)
-    ADCPrescTable                            0x2000001d   Data           4  stm32f10x_rcc.o(.data)
-    .data                                    0x20000022   Section        4  systick.o(.data)
-    fac_us                                   0x20000022   Data           1  systick.o(.data)
-    fac_ms                                   0x20000024   Data           2  systick.o(.data)
-    .data                                    0x20000028   Section        4  stdout.o(.data)
-    .bss                                     0x2000002c   Section      400  usart1.o(.bss)
-    .bss                                     0x200001bc   Section    15360  lcd.o(.bss)
-    lcd_buf                                  0x200001bc   Data       15360  lcd.o(.bss)
-    STACK                                    0x20003dc0   Section     1024  startup_stm32f10x_hd.o(STACK)
+    .emb_text                                0x08000144   Section      150  port.o(.emb_text)
+    .text                                    0x080001dc   Section       36  startup_stm32f10x_hd.o(.text)
+    .text                                    0x08000200   Section        0  uidiv.o(.text)
+    .text                                    0x0800022c   Section       36  init.o(.text)
+    i.BusFault_Handler                       0x08000250   Section        0  stm32f10x_it.o(i.BusFault_Handler)
+    i.DebugMon_Handler                       0x08000254   Section        0  stm32f10x_it.o(i.DebugMon_Handler)
+    i.EXTI15_10_IRQHandler                   0x08000258   Section        0  exti.o(i.EXTI15_10_IRQHandler)
+    i.EXTI9_5_IRQHandler                     0x080002a0   Section        0  exti.o(i.EXTI9_5_IRQHandler)
+    i.EXTI_ClearITPendingBit                 0x0800034c   Section        0  stm32f10x_exti.o(i.EXTI_ClearITPendingBit)
+    i.EXTI_GetITStatus                       0x08000358   Section        0  stm32f10x_exti.o(i.EXTI_GetITStatus)
+    i.GPIO_ReadInputDataBit                  0x08000380   Section        0  stm32f10x_gpio.o(i.GPIO_ReadInputDataBit)
+    i.HardFault_Handler                      0x08000392   Section        0  stm32f10x_it.o(i.HardFault_Handler)
+    i.MemManage_Handler                      0x08000396   Section        0  stm32f10x_it.o(i.MemManage_Handler)
+    i.NMI_Handler                            0x0800039a   Section        0  stm32f10x_it.o(i.NMI_Handler)
+    i.Servo_SetAngle                         0x0800039c   Section        0  servomotor.o(i.Servo_SetAngle)
+    i.SetSysClock                            0x080003c4   Section        0  system_stm32f10x.o(i.SetSysClock)
+    SetSysClock                              0x080003c5   Thumb Code     8  system_stm32f10x.o(i.SetSysClock)
+    i.SetSysClockTo72                        0x080003cc   Section        0  system_stm32f10x.o(i.SetSysClockTo72)
+    SetSysClockTo72                          0x080003cd   Thumb Code   214  system_stm32f10x.o(i.SetSysClockTo72)
+    i.SysTick_Handler                        0x080004ac   Section        0  stm32f10x_it.o(i.SysTick_Handler)
+    i.SystemInit                             0x080004bc   Section        0  system_stm32f10x.o(i.SystemInit)
+    i.TIM_SetCompare3                        0x0800051c   Section        0  stm32f10x_tim.o(i.TIM_SetCompare3)
+    i.USART1_IRQHandler                      0x08000520   Section        0  usart1.o(i.USART1_IRQHandler)
+    i.USART_GetFlagStatus                    0x080005d0   Section        0  stm32f10x_usart.o(i.USART_GetFlagStatus)
+    i.USART_GetITStatus                      0x080005ea   Section        0  stm32f10x_usart.o(i.USART_GetITStatus)
+    i.USART_ReceiveData                      0x0800063e   Section        0  stm32f10x_usart.o(i.USART_ReceiveData)
+    i.USART_SendData                         0x08000648   Section        0  stm32f10x_usart.o(i.USART_SendData)
+    i.UsageFault_Handler                     0x08000650   Section        0  stm32f10x_it.o(i.UsageFault_Handler)
+    i.__0printf$3                            0x08000654   Section        0  printf3.o(i.__0printf$3)
+    i.__scatterload_copy                     0x08000674   Section       14  handlers.o(i.__scatterload_copy)
+    i.__scatterload_null                     0x08000682   Section        2  handlers.o(i.__scatterload_null)
+    i.__scatterload_zeroinit                 0x08000684   Section       14  handlers.o(i.__scatterload_zeroinit)
+    i._printf_core                           0x08000694   Section        0  printf3.o(i._printf_core)
+    _printf_core                             0x08000695   Thumb Code   436  printf3.o(i._printf_core)
+    i.delay_ms                               0x0800084c   Section        0  systick.o(i.delay_ms)
+    i.delay_us                               0x08000868   Section        0  systick.o(i.delay_us)
+    i.fputc                                  0x080008b4   Section        0  usart1.o(i.fputc)
+    i.main                                   0x080008d8   Section        0  main.o(i.main)
+    i.prvResetNextTaskUnblockTime            0x080008dc   Section        0  tasks.o(i.prvResetNextTaskUnblockTime)
+    prvResetNextTaskUnblockTime              0x080008dd   Thumb Code    40  tasks.o(i.prvResetNextTaskUnblockTime)
+    i.vTaskSwitchContext                     0x0800090c   Section        0  tasks.o(i.vTaskSwitchContext)
+    i.xPortSysTickHandler                    0x080009b8   Section        0  port.o(i.xPortSysTickHandler)
+    i.xTaskGetSchedulerState                 0x080009ec   Section        0  tasks.o(i.xTaskGetSchedulerState)
+    i.xTaskIncrementTick                     0x08000a0c   Section        0  tasks.o(i.xTaskIncrementTick)
+    .data                                    0x20000000   Section        8  usart1.o(.data)
+    .data                                    0x20000008   Section        4  systick.o(.data)
+    fac_us                                   0x20000008   Data           1  systick.o(.data)
+    fac_ms                                   0x2000000a   Data           2  systick.o(.data)
+    .data                                    0x2000000c   Section       64  tasks.o(.data)
+    pxDelayedTaskList                        0x20000010   Data           4  tasks.o(.data)
+    pxOverflowDelayedTaskList                0x20000014   Data           4  tasks.o(.data)
+    uxDeletedTasksWaitingCleanUp             0x20000018   Data           4  tasks.o(.data)
+    uxCurrentNumberOfTasks                   0x2000001c   Data           4  tasks.o(.data)
+    xTickCount                               0x20000020   Data           4  tasks.o(.data)
+    uxTopReadyPriority                       0x20000024   Data           4  tasks.o(.data)
+    xSchedulerRunning                        0x20000028   Data           4  tasks.o(.data)
+    xPendedTicks                             0x2000002c   Data           4  tasks.o(.data)
+    xYieldPending                            0x20000030   Data           4  tasks.o(.data)
+    xNumOfOverflows                          0x20000034   Data           4  tasks.o(.data)
+    uxTaskNumber                             0x20000038   Data           4  tasks.o(.data)
+    xNextTaskUnblockTime                     0x2000003c   Data           4  tasks.o(.data)
+    xIdleTaskHandle                          0x20000040   Data           4  tasks.o(.data)
+    uxSchedulerSuspended                     0x20000048   Data           4  tasks.o(.data)
+    .data                                    0x2000004c   Section        4  stdout.o(.data)
+    .bss                                     0x20000050   Section      400  usart1.o(.bss)
+    .bss                                     0x200001e0   Section      740  tasks.o(.bss)
+    pxReadyTasksLists                        0x200001e0   Data         640  tasks.o(.bss)
+    xDelayedTaskList1                        0x20000460   Data          20  tasks.o(.bss)
+    xDelayedTaskList2                        0x20000474   Data          20  tasks.o(.bss)
+    xPendingReadyList                        0x20000488   Data          20  tasks.o(.bss)
+    xTasksWaitingTermination                 0x2000049c   Data          20  tasks.o(.bss)
+    xSuspendedTaskList                       0x200004b0   Data          20  tasks.o(.bss)
+    STACK                                    0x200004c8   Section     1024  startup_stm32f10x_hd.o(STACK)
 
     Global Symbols
 
@@ -1008,6 +1838,47 @@ Image Symbol Table
 
     BuildAttributes$$THM_ISAv4$P$D$K$B$S$PE$A:L22UL41UL21$X:L11$S22US41US21$IEEE1$IW$USESV6$~STKCKD$USESV7$~SHL$OSPACE$ROPI$EBA8$MICROLIB$REQ8$PRES8$EABIv2 0x00000000   Number         0  anon$$obj.o ABSOLUTE
     __ARM_use_no_argv                        0x00000000   Number         0  main.o ABSOLUTE
+    _printf_a                                0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_c                                0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_charcount                        0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_d                                0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_e                                0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_f                                0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_flags                            0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_fp_dec                           0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_fp_hex                           0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_g                                0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_i                                0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_int_dec                          0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_l                                0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_lc                               0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_ll                               0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_lld                              0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_lli                              0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_llo                              0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_llu                              0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_llx                              0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_longlong_dec                     0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_longlong_hex                     0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_longlong_oct                     0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_ls                               0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_mbtowc                           0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_n                                0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_o                                0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_p                                0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_percent                          0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_pre_padding                      0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_return_value                     0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_s                                0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_sizespec                         0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_str                              0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_truncate_signed                  0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_truncate_unsigned                0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_u                                0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_wc                               0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_wctomb                           0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_widthprec                        0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_x                                0x00000000   Number         0  stubs.o ABSOLUTE
     __cpp_initialize__aeabi_                  - Undefined Weak Reference
     __cxa_finalize                            - Undefined Weak Reference
     __decompress                              - Undefined Weak Reference
@@ -1025,149 +1896,115 @@ Image Symbol Table
     _main_init                               0x08000139   Thumb Code     0  entry9a.o(.ARM.Collect$$$$0000000B)
     __rt_final_cpp                           0x08000141   Thumb Code     0  entry10a.o(.ARM.Collect$$$$0000000D)
     __rt_final_exit                          0x08000141   Thumb Code     0  entry11a.o(.ARM.Collect$$$$0000000F)
-    Reset_Handler                            0x08000145   Thumb Code     8  startup_stm32f10x_hd.o(.text)
-    ADC1_2_IRQHandler                        0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
-    ADC3_IRQHandler                          0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
-    CAN1_RX1_IRQHandler                      0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
-    CAN1_SCE_IRQHandler                      0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
-    DMA1_Channel1_IRQHandler                 0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
-    DMA1_Channel2_IRQHandler                 0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
-    DMA1_Channel3_IRQHandler                 0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
-    DMA1_Channel4_IRQHandler                 0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
-    DMA1_Channel5_IRQHandler                 0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
-    DMA1_Channel6_IRQHandler                 0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
-    DMA1_Channel7_IRQHandler                 0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
-    DMA2_Channel1_IRQHandler                 0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
-    DMA2_Channel2_IRQHandler                 0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
-    DMA2_Channel3_IRQHandler                 0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
-    DMA2_Channel4_5_IRQHandler               0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
-    EXTI0_IRQHandler                         0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
-    EXTI1_IRQHandler                         0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
-    EXTI2_IRQHandler                         0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
-    EXTI3_IRQHandler                         0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
-    EXTI4_IRQHandler                         0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
-    FLASH_IRQHandler                         0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
-    FSMC_IRQHandler                          0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
-    I2C1_ER_IRQHandler                       0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
-    I2C1_EV_IRQHandler                       0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
-    I2C2_ER_IRQHandler                       0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
-    I2C2_EV_IRQHandler                       0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
-    PVD_IRQHandler                           0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
-    RCC_IRQHandler                           0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
-    RTCAlarm_IRQHandler                      0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
-    RTC_IRQHandler                           0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
-    SDIO_IRQHandler                          0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
-    SPI1_IRQHandler                          0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
-    SPI2_IRQHandler                          0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
-    SPI3_IRQHandler                          0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
-    TAMPER_IRQHandler                        0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
-    TIM1_BRK_IRQHandler                      0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
-    TIM1_CC_IRQHandler                       0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
-    TIM1_TRG_COM_IRQHandler                  0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
-    TIM1_UP_IRQHandler                       0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
-    TIM2_IRQHandler                          0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
-    TIM3_IRQHandler                          0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
-    TIM4_IRQHandler                          0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
-    TIM5_IRQHandler                          0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
-    TIM6_IRQHandler                          0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
-    TIM7_IRQHandler                          0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
-    TIM8_BRK_IRQHandler                      0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
-    TIM8_CC_IRQHandler                       0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
-    TIM8_TRG_COM_IRQHandler                  0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
-    TIM8_UP_IRQHandler                       0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
-    UART4_IRQHandler                         0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
-    UART5_IRQHandler                         0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
-    USART2_IRQHandler                        0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
-    USART3_IRQHandler                        0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
-    USBWakeUp_IRQHandler                     0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
-    USB_HP_CAN1_TX_IRQHandler                0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
-    USB_LP_CAN1_RX0_IRQHandler               0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
-    WWDG_IRQHandler                          0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
-    __scatterload                            0x08000169   Thumb Code    28  init.o(.text)
-    __scatterload_rt2                        0x08000169   Thumb Code     0  init.o(.text)
-    BusFault_Handler                         0x0800018d   Thumb Code     4  stm32f10x_it.o(i.BusFault_Handler)
-    DebugMon_Handler                         0x08000191   Thumb Code     2  stm32f10x_it.o(i.DebugMon_Handler)
-    EXTI15_10_IRQHandler                     0x08000195   Thumb Code    62  exti.o(i.EXTI15_10_IRQHandler)
-    EXTI9_5_IRQHandler                       0x080001dd   Thumb Code   162  exti.o(i.EXTI9_5_IRQHandler)
-    EXTI_ClearITPendingBit                   0x08000289   Thumb Code     6  stm32f10x_exti.o(i.EXTI_ClearITPendingBit)
-    EXTI_GetITStatus                         0x08000295   Thumb Code    34  stm32f10x_exti.o(i.EXTI_GetITStatus)
-    GPIO_Init                                0x080002bd   Thumb Code   278  stm32f10x_gpio.o(i.GPIO_Init)
-    GPIO_PinRemapConfig                      0x080003d5   Thumb Code   138  stm32f10x_gpio.o(i.GPIO_PinRemapConfig)
-    GPIO_ReadInputDataBit                    0x08000465   Thumb Code    18  stm32f10x_gpio.o(i.GPIO_ReadInputDataBit)
-    GPIO_ResetBits                           0x08000477   Thumb Code     4  stm32f10x_gpio.o(i.GPIO_ResetBits)
-    GPIO_SetBits                             0x0800047b   Thumb Code     4  stm32f10x_gpio.o(i.GPIO_SetBits)
-    GPIO_WriteBit                            0x0800047f   Thumb Code    10  stm32f10x_gpio.o(i.GPIO_WriteBit)
-    HardFault_Handler                        0x08000489   Thumb Code     4  stm32f10x_it.o(i.HardFault_Handler)
-    MemManage_Handler                        0x0800048d   Thumb Code     4  stm32f10x_it.o(i.MemManage_Handler)
-    MySPI_Init                               0x08000491   Thumb Code    90  myspi.o(i.MySPI_Init)
-    MySPI_Start                              0x080004f9   Thumb Code    10  myspi.o(i.MySPI_Start)
-    MySPI_Stop                               0x08000503   Thumb Code    10  myspi.o(i.MySPI_Stop)
-    MySPI_SwapByte                           0x0800050d   Thumb Code    44  myspi.o(i.MySPI_SwapByte)
-    MySPI_W_MOSI                             0x08000539   Thumb Code    16  myspi.o(i.MySPI_W_MOSI)
-    MySPI_W_SCK                              0x0800054d   Thumb Code    16  myspi.o(i.MySPI_W_SCK)
-    MySPI_W_SS                               0x08000561   Thumb Code    18  myspi.o(i.MySPI_W_SS)
-    NMI_Handler                              0x08000579   Thumb Code     2  stm32f10x_it.o(i.NMI_Handler)
-    NVIC_Init                                0x0800057d   Thumb Code   100  misc.o(i.NVIC_Init)
-    NVIC_PriorityGroupConfig                 0x080005ed   Thumb Code    10  misc.o(i.NVIC_PriorityGroupConfig)
-    PendSV_Handler                           0x08000601   Thumb Code     2  stm32f10x_it.o(i.PendSV_Handler)
-    PlayMusic                                0x08000605   Thumb Code   168  music.o(i.PlayMusic)
-    RCC_APB2PeriphClockCmd                   0x080006b9   Thumb Code    26  stm32f10x_rcc.o(i.RCC_APB2PeriphClockCmd)
-    RCC_GetClocksFreq                        0x080006d9   Thumb Code   192  stm32f10x_rcc.o(i.RCC_GetClocksFreq)
-    SVC_Handler                              0x080007ad   Thumb Code     2  stm32f10x_it.o(i.SVC_Handler)
-    Servo_SetAngle                           0x080007af   Thumb Code    40  servomotor.o(i.Servo_SetAngle)
-    SysTick_CLKSourceConfig                  0x080008c1   Thumb Code    40  misc.o(i.SysTick_CLKSourceConfig)
-    SysTick_Handler                          0x080008e9   Thumb Code     2  stm32f10x_it.o(i.SysTick_Handler)
-    SystemInit                               0x080008ed   Thumb Code    78  system_stm32f10x.o(i.SystemInit)
-    TIM_SetCompare3                          0x0800094d   Thumb Code     4  stm32f10x_tim.o(i.TIM_SetCompare3)
-    USART1_IRQHandler                        0x08000951   Thumb Code   160  usart1.o(i.USART1_IRQHandler)
-    USART_ClearFlag                          0x08000a01   Thumb Code    18  stm32f10x_usart.o(i.USART_ClearFlag)
-    USART_Cmd                                0x08000a13   Thumb Code    24  stm32f10x_usart.o(i.USART_Cmd)
-    USART_GetFlagStatus                      0x08000a2b   Thumb Code    26  stm32f10x_usart.o(i.USART_GetFlagStatus)
-    USART_GetITStatus                        0x08000a45   Thumb Code    84  stm32f10x_usart.o(i.USART_GetITStatus)
-    USART_ITConfig                           0x08000a99   Thumb Code    74  stm32f10x_usart.o(i.USART_ITConfig)
-    USART_Init                               0x08000ae5   Thumb Code   210  stm32f10x_usart.o(i.USART_Init)
-    USART_ReceiveData                        0x08000bbd   Thumb Code    10  stm32f10x_usart.o(i.USART_ReceiveData)
-    USART_SendData                           0x08000bc7   Thumb Code     8  stm32f10x_usart.o(i.USART_SendData)
-    UsageFault_Handler                       0x08000bcf   Thumb Code     4  stm32f10x_it.o(i.UsageFault_Handler)
-    __0printf$bare                           0x08000bd5   Thumb Code     8  printfb.o(i.__0printf$bare)
-    __1printf$bare                           0x08000bd5   Thumb Code     0  printfb.o(i.__0printf$bare)
-    __2printf                                0x08000bd5   Thumb Code     0  printfb.o(i.__0printf$bare)
-    __scatterload_copy                       0x08000be5   Thumb Code    14  handlers.o(i.__scatterload_copy)
-    __scatterload_null                       0x08000bf3   Thumb Code     2  handlers.o(i.__scatterload_null)
-    __scatterload_zeroinit                   0x08000bf5   Thumb Code    14  handlers.o(i.__scatterload_zeroinit)
-    beep_init                                0x08000c25   Thumb Code    48  beep.o(i.beep_init)
-    beep_off                                 0x08000c59   Thumb Code    14  beep.o(i.beep_off)
-    beep_on                                  0x08000c6d   Thumb Code    14  beep.o(i.beep_on)
-    delay_ms                                 0x08000c81   Thumb Code    26  systick.o(i.delay_ms)
-    delay_us                                 0x08000c9d   Thumb Code    72  systick.o(i.delay_us)
-    fputc                                    0x08000ce9   Thumb Code    32  usart1.o(i.fputc)
-    key_init                                 0x08000d0d   Thumb Code    40  key.o(i.key_init)
-    key_scan                                 0x08000d39   Thumb Code   152  key.o(i.key_scan)
-    lcd_clear                                0x08000dd9   Thumb Code    78  lcd.o(i.lcd_clear)
-    lcd_hard_reset                           0x08000e2d   Thumb Code    30  lcd.o(i.lcd_hard_reset)
-    lcd_init                                 0x08000e55   Thumb Code   482  lcd.o(i.lcd_init)
-    lcd_on                                   0x08001045   Thumb Code    16  lcd.o(i.lcd_on)
-    lcd_set_window                           0x08001059   Thumb Code    58  lcd.o(i.lcd_set_window)
-    lcd_show_picture                         0x08001093   Thumb Code    66  lcd.o(i.lcd_show_picture)
-    lcd_write_cmd                            0x080010f9   Thumb Code    18  lcd.o(i.lcd_write_cmd)
-    lcd_write_data                           0x08001111   Thumb Code    18  lcd.o(i.lcd_write_data)
-    lcd_write_data16                         0x08001129   Thumb Code    32  lcd.o(i.lcd_write_data16)
-    lcd_write_datan                          0x0800114d   Thumb Code    22  lcd.o(i.lcd_write_datan)
-    main                                     0x08001169   Thumb Code    84  main.o(i.main)
-    systick_init                             0x080011d9   Thumb Code    42  systick.o(i.systick_init)
-    usart1_init                              0x0800120d   Thumb Code   166  usart1.o(i.usart1_init)
-    gImage_ima                               0x080012bc   Data       153600  main.o(.constdata)
-    gImage_image2                            0x08026abc   Data       153600  main.o(.constdata)
-    music                                    0x0804c2bc   Data        1032  main.o(.constdata)
-    music2                                   0x0804c6c4   Data          80  main.o(.constdata)
-    Region$$Table$$Base                      0x0804c714   Number         0  anon$$obj.o(Region$$Table)
-    Region$$Table$$Limit                     0x0804c734   Number         0  anon$$obj.o(Region$$Table)
-    USART1_RX_STA                            0x20000004   Data           2  usart1.o(.data)
-    usart1_rx_callback                       0x20000008   Data           4  usart1.o(.data)
-    KeyNum                                   0x2000000c   Data           1  music.o(.data)
-    __stdout                                 0x20000028   Data           4  stdout.o(.data)
-    USART1_RX_BUF                            0x2000002c   Data         400  usart1.o(.bss)
-    __initial_sp                             0x200041c0   Data           0  startup_stm32f10x_hd.o(STACK)
+    SVC_Handler                              0x08000145   Thumb Code    32  port.o(.emb_text)
+    __asm___6_port_c_39a90d8d__prvStartFirstTask 0x08000169   Thumb Code    28  port.o(.emb_text)
+    PendSV_Handler                           0x08000189   Thumb Code    72  port.o(.emb_text)
+    vPortGetIPSR                             0x080001d5   Thumb Code     6  port.o(.emb_text)
+    Reset_Handler                            0x080001dd   Thumb Code     8  startup_stm32f10x_hd.o(.text)
+    ADC1_2_IRQHandler                        0x080001f7   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    ADC3_IRQHandler                          0x080001f7   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    CAN1_RX1_IRQHandler                      0x080001f7   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    CAN1_SCE_IRQHandler                      0x080001f7   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    DMA1_Channel1_IRQHandler                 0x080001f7   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    DMA1_Channel2_IRQHandler                 0x080001f7   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    DMA1_Channel3_IRQHandler                 0x080001f7   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    DMA1_Channel4_IRQHandler                 0x080001f7   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    DMA1_Channel5_IRQHandler                 0x080001f7   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    DMA1_Channel6_IRQHandler                 0x080001f7   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    DMA1_Channel7_IRQHandler                 0x080001f7   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    DMA2_Channel1_IRQHandler                 0x080001f7   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    DMA2_Channel2_IRQHandler                 0x080001f7   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    DMA2_Channel3_IRQHandler                 0x080001f7   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    DMA2_Channel4_5_IRQHandler               0x080001f7   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    EXTI0_IRQHandler                         0x080001f7   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    EXTI1_IRQHandler                         0x080001f7   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    EXTI2_IRQHandler                         0x080001f7   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    EXTI3_IRQHandler                         0x080001f7   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    EXTI4_IRQHandler                         0x080001f7   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    FLASH_IRQHandler                         0x080001f7   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    FSMC_IRQHandler                          0x080001f7   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    I2C1_ER_IRQHandler                       0x080001f7   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    I2C1_EV_IRQHandler                       0x080001f7   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    I2C2_ER_IRQHandler                       0x080001f7   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    I2C2_EV_IRQHandler                       0x080001f7   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    PVD_IRQHandler                           0x080001f7   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    RCC_IRQHandler                           0x080001f7   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    RTCAlarm_IRQHandler                      0x080001f7   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    RTC_IRQHandler                           0x080001f7   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    SDIO_IRQHandler                          0x080001f7   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    SPI1_IRQHandler                          0x080001f7   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    SPI2_IRQHandler                          0x080001f7   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    SPI3_IRQHandler                          0x080001f7   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    TAMPER_IRQHandler                        0x080001f7   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    TIM1_BRK_IRQHandler                      0x080001f7   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    TIM1_CC_IRQHandler                       0x080001f7   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    TIM1_TRG_COM_IRQHandler                  0x080001f7   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    TIM1_UP_IRQHandler                       0x080001f7   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    TIM2_IRQHandler                          0x080001f7   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    TIM3_IRQHandler                          0x080001f7   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    TIM4_IRQHandler                          0x080001f7   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    TIM5_IRQHandler                          0x080001f7   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    TIM6_IRQHandler                          0x080001f7   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    TIM7_IRQHandler                          0x080001f7   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    TIM8_BRK_IRQHandler                      0x080001f7   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    TIM8_CC_IRQHandler                       0x080001f7   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    TIM8_TRG_COM_IRQHandler                  0x080001f7   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    TIM8_UP_IRQHandler                       0x080001f7   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    UART4_IRQHandler                         0x080001f7   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    UART5_IRQHandler                         0x080001f7   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    USART2_IRQHandler                        0x080001f7   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    USART3_IRQHandler                        0x080001f7   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    USBWakeUp_IRQHandler                     0x080001f7   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    USB_HP_CAN1_TX_IRQHandler                0x080001f7   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    USB_LP_CAN1_RX0_IRQHandler               0x080001f7   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    WWDG_IRQHandler                          0x080001f7   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    __aeabi_uidiv                            0x08000201   Thumb Code     0  uidiv.o(.text)
+    __aeabi_uidivmod                         0x08000201   Thumb Code    44  uidiv.o(.text)
+    __scatterload                            0x0800022d   Thumb Code    28  init.o(.text)
+    __scatterload_rt2                        0x0800022d   Thumb Code     0  init.o(.text)
+    BusFault_Handler                         0x08000251   Thumb Code     4  stm32f10x_it.o(i.BusFault_Handler)
+    DebugMon_Handler                         0x08000255   Thumb Code     2  stm32f10x_it.o(i.DebugMon_Handler)
+    EXTI15_10_IRQHandler                     0x08000259   Thumb Code    62  exti.o(i.EXTI15_10_IRQHandler)
+    EXTI9_5_IRQHandler                       0x080002a1   Thumb Code   162  exti.o(i.EXTI9_5_IRQHandler)
+    EXTI_ClearITPendingBit                   0x0800034d   Thumb Code     6  stm32f10x_exti.o(i.EXTI_ClearITPendingBit)
+    EXTI_GetITStatus                         0x08000359   Thumb Code    34  stm32f10x_exti.o(i.EXTI_GetITStatus)
+    GPIO_ReadInputDataBit                    0x08000381   Thumb Code    18  stm32f10x_gpio.o(i.GPIO_ReadInputDataBit)
+    HardFault_Handler                        0x08000393   Thumb Code     4  stm32f10x_it.o(i.HardFault_Handler)
+    MemManage_Handler                        0x08000397   Thumb Code     4  stm32f10x_it.o(i.MemManage_Handler)
+    NMI_Handler                              0x0800039b   Thumb Code     2  stm32f10x_it.o(i.NMI_Handler)
+    Servo_SetAngle                           0x0800039d   Thumb Code    40  servomotor.o(i.Servo_SetAngle)
+    SysTick_Handler                          0x080004ad   Thumb Code    16  stm32f10x_it.o(i.SysTick_Handler)
+    SystemInit                               0x080004bd   Thumb Code    78  system_stm32f10x.o(i.SystemInit)
+    TIM_SetCompare3                          0x0800051d   Thumb Code     4  stm32f10x_tim.o(i.TIM_SetCompare3)
+    USART1_IRQHandler                        0x08000521   Thumb Code   160  usart1.o(i.USART1_IRQHandler)
+    USART_GetFlagStatus                      0x080005d1   Thumb Code    26  stm32f10x_usart.o(i.USART_GetFlagStatus)
+    USART_GetITStatus                        0x080005eb   Thumb Code    84  stm32f10x_usart.o(i.USART_GetITStatus)
+    USART_ReceiveData                        0x0800063f   Thumb Code    10  stm32f10x_usart.o(i.USART_ReceiveData)
+    USART_SendData                           0x08000649   Thumb Code     8  stm32f10x_usart.o(i.USART_SendData)
+    UsageFault_Handler                       0x08000651   Thumb Code     4  stm32f10x_it.o(i.UsageFault_Handler)
+    __0printf$3                              0x08000655   Thumb Code    22  printf3.o(i.__0printf$3)
+    __1printf$3                              0x08000655   Thumb Code     0  printf3.o(i.__0printf$3)
+    __2printf                                0x08000655   Thumb Code     0  printf3.o(i.__0printf$3)
+    __scatterload_copy                       0x08000675   Thumb Code    14  handlers.o(i.__scatterload_copy)
+    __scatterload_null                       0x08000683   Thumb Code     2  handlers.o(i.__scatterload_null)
+    __scatterload_zeroinit                   0x08000685   Thumb Code    14  handlers.o(i.__scatterload_zeroinit)
+    delay_ms                                 0x0800084d   Thumb Code    26  systick.o(i.delay_ms)
+    delay_us                                 0x08000869   Thumb Code    72  systick.o(i.delay_us)
+    fputc                                    0x080008b5   Thumb Code    32  usart1.o(i.fputc)
+    main                                     0x080008d9   Thumb Code     4  main.o(i.main)
+    vTaskSwitchContext                       0x0800090d   Thumb Code   110  tasks.o(i.vTaskSwitchContext)
+    xPortSysTickHandler                      0x080009b9   Thumb Code    46  port.o(i.xPortSysTickHandler)
+    xTaskGetSchedulerState                   0x080009ed   Thumb Code    24  tasks.o(i.xTaskGetSchedulerState)
+    xTaskIncrementTick                       0x08000a0d   Thumb Code   388  tasks.o(i.xTaskIncrementTick)
+    Region$$Table$$Base                      0x08000be4   Number         0  anon$$obj.o(Region$$Table)
+    Region$$Table$$Limit                     0x08000c04   Number         0  anon$$obj.o(Region$$Table)
+    USART1_RX_STA                            0x20000000   Data           2  usart1.o(.data)
+    usart1_rx_callback                       0x20000004   Data           4  usart1.o(.data)
+    pxCurrentTCB                             0x2000000c   Data           4  tasks.o(.data)
+    uxTopUsedPriority                        0x20000044   Data           4  tasks.o(.data)
+    __stdout                                 0x2000004c   Data           4  stdout.o(.data)
+    USART1_RX_BUF                            0x20000050   Data         400  usart1.o(.bss)
+    __initial_sp                             0x200008c8   Data           0  startup_stm32f10x_hd.o(STACK)
 
 
 
@@ -1177,128 +2014,81 @@ Memory Map of the image
 
   Image Entry point : 0x08000131
 
-  Load Region LR_IROM1 (Base: 0x08000000, Size: 0x0004c760, Max: 0x00080000, ABSOLUTE)
+  Load Region LR_IROM1 (Base: 0x08000000, Size: 0x00000c54, Max: 0x00080000, ABSOLUTE)
 
-    Execution Region ER_IROM1 (Exec base: 0x08000000, Load base: 0x08000000, Size: 0x0004c734, Max: 0x00080000, ABSOLUTE)
-
-    Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
-
-    0x08000000   0x08000000   0x00000130   Data   RO          833    RESET               startup_stm32f10x_hd.o
-    0x08000130   0x08000130   0x00000000   Code   RO         2614  * .ARM.Collect$$$$00000000  mc_w.l(entry.o)
-    0x08000130   0x08000130   0x00000004   Code   RO         2877    .ARM.Collect$$$$00000001  mc_w.l(entry2.o)
-    0x08000134   0x08000134   0x00000004   Code   RO         2880    .ARM.Collect$$$$00000004  mc_w.l(entry5.o)
-    0x08000138   0x08000138   0x00000000   Code   RO         2882    .ARM.Collect$$$$00000008  mc_w.l(entry7b.o)
-    0x08000138   0x08000138   0x00000000   Code   RO         2884    .ARM.Collect$$$$0000000A  mc_w.l(entry8b.o)
-    0x08000138   0x08000138   0x00000008   Code   RO         2885    .ARM.Collect$$$$0000000B  mc_w.l(entry9a.o)
-    0x08000140   0x08000140   0x00000000   Code   RO         2887    .ARM.Collect$$$$0000000D  mc_w.l(entry10a.o)
-    0x08000140   0x08000140   0x00000000   Code   RO         2889    .ARM.Collect$$$$0000000F  mc_w.l(entry11a.o)
-    0x08000140   0x08000140   0x00000004   Code   RO         2878    .ARM.Collect$$$$00002712  mc_w.l(entry2.o)
-    0x08000144   0x08000144   0x00000024   Code   RO          834    .text               startup_stm32f10x_hd.o
-    0x08000168   0x08000168   0x00000024   Code   RO         2907    .text               mc_w.l(init.o)
-    0x0800018c   0x0800018c   0x00000004   Code   RO          684    i.BusFault_Handler  stm32f10x_it.o
-    0x08000190   0x08000190   0x00000002   Code   RO          685    i.DebugMon_Handler  stm32f10x_it.o
-    0x08000192   0x08000192   0x00000002   PAD
-    0x08000194   0x08000194   0x00000048   Code   RO          632    i.EXTI15_10_IRQHandler  exti.o
-    0x080001dc   0x080001dc   0x000000ac   Code   RO          633    i.EXTI9_5_IRQHandler  exti.o
-    0x08000288   0x08000288   0x0000000c   Code   RO         2488    i.EXTI_ClearITPendingBit  stm32f10x_exti.o
-    0x08000294   0x08000294   0x00000028   Code   RO         2492    i.EXTI_GetITStatus  stm32f10x_exti.o
-    0x080002bc   0x080002bc   0x00000116   Code   RO          845    i.GPIO_Init         stm32f10x_gpio.o
-    0x080003d2   0x080003d2   0x00000002   PAD
-    0x080003d4   0x080003d4   0x00000090   Code   RO          847    i.GPIO_PinRemapConfig  stm32f10x_gpio.o
-    0x08000464   0x08000464   0x00000012   Code   RO          849    i.GPIO_ReadInputDataBit  stm32f10x_gpio.o
-    0x08000476   0x08000476   0x00000004   Code   RO          852    i.GPIO_ResetBits    stm32f10x_gpio.o
-    0x0800047a   0x0800047a   0x00000004   Code   RO          853    i.GPIO_SetBits      stm32f10x_gpio.o
-    0x0800047e   0x0800047e   0x0000000a   Code   RO          856    i.GPIO_WriteBit     stm32f10x_gpio.o
-    0x08000488   0x08000488   0x00000004   Code   RO          686    i.HardFault_Handler  stm32f10x_it.o
-    0x0800048c   0x0800048c   0x00000004   Code   RO          687    i.MemManage_Handler  stm32f10x_it.o
-    0x08000490   0x08000490   0x00000068   Code   RO          308    i.MySPI_Init        myspi.o
-    0x080004f8   0x080004f8   0x0000000a   Code   RO          309    i.MySPI_Start       myspi.o
-    0x08000502   0x08000502   0x0000000a   Code   RO          310    i.MySPI_Stop        myspi.o
-    0x0800050c   0x0800050c   0x0000002c   Code   RO          311    i.MySPI_SwapByte    myspi.o
-    0x08000538   0x08000538   0x00000014   Code   RO          312    i.MySPI_W_MOSI      myspi.o
-    0x0800054c   0x0800054c   0x00000014   Code   RO          313    i.MySPI_W_SCK       myspi.o
-    0x08000560   0x08000560   0x00000018   Code   RO          314    i.MySPI_W_SS        myspi.o
-    0x08000578   0x08000578   0x00000002   Code   RO          688    i.NMI_Handler       stm32f10x_it.o
-    0x0800057a   0x0800057a   0x00000002   PAD
-    0x0800057c   0x0800057c   0x00000070   Code   RO         1153    i.NVIC_Init         misc.o
-    0x080005ec   0x080005ec   0x00000014   Code   RO         1154    i.NVIC_PriorityGroupConfig  misc.o
-    0x08000600   0x08000600   0x00000002   Code   RO          689    i.PendSV_Handler    stm32f10x_it.o
-    0x08000602   0x08000602   0x00000002   PAD
-    0x08000604   0x08000604   0x000000b4   Code   RO          659    i.PlayMusic         music.o
-    0x080006b8   0x080006b8   0x00000020   Code   RO          957    i.RCC_APB2PeriphClockCmd  stm32f10x_rcc.o
-    0x080006d8   0x080006d8   0x000000d4   Code   RO          965    i.RCC_GetClocksFreq  stm32f10x_rcc.o
-    0x080007ac   0x080007ac   0x00000002   Code   RO          690    i.SVC_Handler       stm32f10x_it.o
-    0x080007ae   0x080007ae   0x00000028   Code   RO          612    i.Servo_SetAngle    servomotor.o
-    0x080007d6   0x080007d6   0x00000008   Code   RO         2551    i.SetSysClock       system_stm32f10x.o
-    0x080007de   0x080007de   0x00000002   PAD
-    0x080007e0   0x080007e0   0x000000e0   Code   RO         2552    i.SetSysClockTo72   system_stm32f10x.o
-    0x080008c0   0x080008c0   0x00000028   Code   RO         1157    i.SysTick_CLKSourceConfig  misc.o
-    0x080008e8   0x080008e8   0x00000002   Code   RO          691    i.SysTick_Handler   stm32f10x_it.o
-    0x080008ea   0x080008ea   0x00000002   PAD
-    0x080008ec   0x080008ec   0x00000060   Code   RO         2554    i.SystemInit        system_stm32f10x.o
-    0x0800094c   0x0800094c   0x00000004   Code   RO         2018    i.TIM_SetCompare3   stm32f10x_tim.o
-    0x08000950   0x08000950   0x000000b0   Code   RO          246    i.USART1_IRQHandler  usart1.o
-    0x08000a00   0x08000a00   0x00000012   Code   RO         1189    i.USART_ClearFlag   stm32f10x_usart.o
-    0x08000a12   0x08000a12   0x00000018   Code   RO         1193    i.USART_Cmd         stm32f10x_usart.o
-    0x08000a2a   0x08000a2a   0x0000001a   Code   RO         1196    i.USART_GetFlagStatus  stm32f10x_usart.o
-    0x08000a44   0x08000a44   0x00000054   Code   RO         1197    i.USART_GetITStatus  stm32f10x_usart.o
-    0x08000a98   0x08000a98   0x0000004a   Code   RO         1199    i.USART_ITConfig    stm32f10x_usart.o
-    0x08000ae2   0x08000ae2   0x00000002   PAD
-    0x08000ae4   0x08000ae4   0x000000d8   Code   RO         1200    i.USART_Init        stm32f10x_usart.o
-    0x08000bbc   0x08000bbc   0x0000000a   Code   RO         1207    i.USART_ReceiveData  stm32f10x_usart.o
-    0x08000bc6   0x08000bc6   0x00000008   Code   RO         1210    i.USART_SendData    stm32f10x_usart.o
-    0x08000bce   0x08000bce   0x00000004   Code   RO          692    i.UsageFault_Handler  stm32f10x_it.o
-    0x08000bd2   0x08000bd2   0x00000002   PAD
-    0x08000bd4   0x08000bd4   0x00000010   Code   RO         2618    i.__0printf$bare    mc_w.l(printfb.o)
-    0x08000be4   0x08000be4   0x0000000e   Code   RO         2919    i.__scatterload_copy  mc_w.l(handlers.o)
-    0x08000bf2   0x08000bf2   0x00000002   Code   RO         2920    i.__scatterload_null  mc_w.l(handlers.o)
-    0x08000bf4   0x08000bf4   0x0000000e   Code   RO         2921    i.__scatterload_zeroinit  mc_w.l(handlers.o)
-    0x08000c02   0x08000c02   0x00000022   Code   RO         2625    i._printf_core      mc_w.l(printfb.o)
-    0x08000c24   0x08000c24   0x00000034   Code   RO            1    i.beep_init         beep.o
-    0x08000c58   0x08000c58   0x00000014   Code   RO            2    i.beep_off          beep.o
-    0x08000c6c   0x08000c6c   0x00000014   Code   RO            3    i.beep_on           beep.o
-    0x08000c80   0x08000c80   0x0000001a   Code   RO         2585    i.delay_ms          systick.o
-    0x08000c9a   0x08000c9a   0x00000002   PAD
-    0x08000c9c   0x08000c9c   0x0000004c   Code   RO         2586    i.delay_us          systick.o
-    0x08000ce8   0x08000ce8   0x00000024   Code   RO          248    i.fputc             usart1.o
-    0x08000d0c   0x08000d0c   0x0000002c   Code   RO          167    i.key_init          key.o
-    0x08000d38   0x08000d38   0x000000a0   Code   RO          168    i.key_scan          key.o
-    0x08000dd8   0x08000dd8   0x00000054   Code   RO          359    i.lcd_clear         lcd.o
-    0x08000e2c   0x08000e2c   0x00000028   Code   RO          360    i.lcd_hard_reset    lcd.o
-    0x08000e54   0x08000e54   0x000001f0   Code   RO          361    i.lcd_init          lcd.o
-    0x08001044   0x08001044   0x00000014   Code   RO          363    i.lcd_on            lcd.o
-    0x08001058   0x08001058   0x0000003a   Code   RO          364    i.lcd_set_window    lcd.o
-    0x08001092   0x08001092   0x00000042   Code   RO          367    i.lcd_show_picture  lcd.o
-    0x080010d4   0x080010d4   0x00000022   Code   RO          368    i.lcd_write_bytes   lcd.o
-    0x080010f6   0x080010f6   0x00000002   PAD
-    0x080010f8   0x080010f8   0x00000018   Code   RO          369    i.lcd_write_cmd     lcd.o
-    0x08001110   0x08001110   0x00000018   Code   RO          370    i.lcd_write_data    lcd.o
-    0x08001128   0x08001128   0x00000024   Code   RO          371    i.lcd_write_data16  lcd.o
-    0x0800114c   0x0800114c   0x0000001c   Code   RO          372    i.lcd_write_datan   lcd.o
-    0x08001168   0x08001168   0x00000070   Code   RO          769    i.main              main.o
-    0x080011d8   0x080011d8   0x00000034   Code   RO         2587    i.systick_init      systick.o
-    0x0800120c   0x0800120c   0x000000b0   Code   RO          249    i.usart1_init       usart1.o
-    0x080012bc   0x080012bc   0x0004b458   Data   RO          770    .constdata          main.o
-    0x0804c714   0x0804c714   0x00000020   Data   RO         2917    Region$$Table       anon$$obj.o
-
-
-    Execution Region RW_IRAM1 (Exec base: 0x20000000, Load base: 0x0804c734, Size: 0x000041c0, Max: 0x00010000, ABSOLUTE)
+    Execution Region ER_IROM1 (Exec base: 0x08000000, Load base: 0x08000000, Size: 0x00000c04, Max: 0x00080000, ABSOLUTE)
 
     Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
 
-    0x20000000   0x0804c734   0x00000001   Data   RW          169    .data               key.o
-    0x20000001   0x0804c735   0x00000003   PAD
-    0x20000004   0x0804c738   0x00000008   Data   RW          251    .data               usart1.o
-    0x2000000c   0x0804c740   0x00000001   Data   RW          661    .data               music.o
-    0x2000000d   0x0804c741   0x00000014   Data   RW          985    .data               stm32f10x_rcc.o
-    0x20000021   0x0804c755   0x00000001   PAD
-    0x20000022   0x0804c756   0x00000004   Data   RW         2588    .data               systick.o
-    0x20000026   0x0804c75a   0x00000002   PAD
-    0x20000028   0x0804c75c   0x00000004   Data   RW         2891    .data               mc_w.l(stdout.o)
-    0x2000002c        -       0x00000190   Zero   RW          250    .bss                usart1.o
-    0x200001bc        -       0x00003c00   Zero   RW          373    .bss                lcd.o
-    0x20003dbc   0x0804c760   0x00000004   PAD
-    0x20003dc0        -       0x00000400   Zero   RW          831    STACK               startup_stm32f10x_hd.o
+    0x08000000   0x08000000   0x00000130   Data   RO          819    RESET               startup_stm32f10x_hd.o
+    0x08000130   0x08000130   0x00000000   Code   RO         3935  * .ARM.Collect$$$$00000000  mc_w.l(entry.o)
+    0x08000130   0x08000130   0x00000004   Code   RO         4211    .ARM.Collect$$$$00000001  mc_w.l(entry2.o)
+    0x08000134   0x08000134   0x00000004   Code   RO         4214    .ARM.Collect$$$$00000004  mc_w.l(entry5.o)
+    0x08000138   0x08000138   0x00000000   Code   RO         4216    .ARM.Collect$$$$00000008  mc_w.l(entry7b.o)
+    0x08000138   0x08000138   0x00000000   Code   RO         4218    .ARM.Collect$$$$0000000A  mc_w.l(entry8b.o)
+    0x08000138   0x08000138   0x00000008   Code   RO         4219    .ARM.Collect$$$$0000000B  mc_w.l(entry9a.o)
+    0x08000140   0x08000140   0x00000000   Code   RO         4221    .ARM.Collect$$$$0000000D  mc_w.l(entry10a.o)
+    0x08000140   0x08000140   0x00000000   Code   RO         4223    .ARM.Collect$$$$0000000F  mc_w.l(entry11a.o)
+    0x08000140   0x08000140   0x00000004   Code   RO         4212    .ARM.Collect$$$$00002712  mc_w.l(entry2.o)
+    0x08000144   0x08000144   0x00000096   Code   RO         2680    .emb_text           port.o
+    0x080001da   0x080001da   0x00000002   PAD
+    0x080001dc   0x080001dc   0x00000024   Code   RO          820    .text               startup_stm32f10x_hd.o
+    0x08000200   0x08000200   0x0000002c   Code   RO         4226    .text               mc_w.l(uidiv.o)
+    0x0800022c   0x0800022c   0x00000024   Code   RO         4241    .text               mc_w.l(init.o)
+    0x08000250   0x08000250   0x00000004   Code   RO          684    i.BusFault_Handler  stm32f10x_it.o
+    0x08000254   0x08000254   0x00000002   Code   RO          685    i.DebugMon_Handler  stm32f10x_it.o
+    0x08000256   0x08000256   0x00000002   PAD
+    0x08000258   0x08000258   0x00000048   Code   RO          632    i.EXTI15_10_IRQHandler  exti.o
+    0x080002a0   0x080002a0   0x000000ac   Code   RO          633    i.EXTI9_5_IRQHandler  exti.o
+    0x0800034c   0x0800034c   0x0000000c   Code   RO         2474    i.EXTI_ClearITPendingBit  stm32f10x_exti.o
+    0x08000358   0x08000358   0x00000028   Code   RO         2478    i.EXTI_GetITStatus  stm32f10x_exti.o
+    0x08000380   0x08000380   0x00000012   Code   RO          835    i.GPIO_ReadInputDataBit  stm32f10x_gpio.o
+    0x08000392   0x08000392   0x00000004   Code   RO          686    i.HardFault_Handler  stm32f10x_it.o
+    0x08000396   0x08000396   0x00000004   Code   RO          687    i.MemManage_Handler  stm32f10x_it.o
+    0x0800039a   0x0800039a   0x00000002   Code   RO          688    i.NMI_Handler       stm32f10x_it.o
+    0x0800039c   0x0800039c   0x00000028   Code   RO          612    i.Servo_SetAngle    servomotor.o
+    0x080003c4   0x080003c4   0x00000008   Code   RO         2537    i.SetSysClock       system_stm32f10x.o
+    0x080003cc   0x080003cc   0x000000e0   Code   RO         2538    i.SetSysClockTo72   system_stm32f10x.o
+    0x080004ac   0x080004ac   0x00000010   Code   RO          689    i.SysTick_Handler   stm32f10x_it.o
+    0x080004bc   0x080004bc   0x00000060   Code   RO         2540    i.SystemInit        system_stm32f10x.o
+    0x0800051c   0x0800051c   0x00000004   Code   RO         2004    i.TIM_SetCompare3   stm32f10x_tim.o
+    0x08000520   0x08000520   0x000000b0   Code   RO          246    i.USART1_IRQHandler  usart1.o
+    0x080005d0   0x080005d0   0x0000001a   Code   RO         1182    i.USART_GetFlagStatus  stm32f10x_usart.o
+    0x080005ea   0x080005ea   0x00000054   Code   RO         1183    i.USART_GetITStatus  stm32f10x_usart.o
+    0x0800063e   0x0800063e   0x0000000a   Code   RO         1193    i.USART_ReceiveData  stm32f10x_usart.o
+    0x08000648   0x08000648   0x00000008   Code   RO         1196    i.USART_SendData    stm32f10x_usart.o
+    0x08000650   0x08000650   0x00000004   Code   RO          690    i.UsageFault_Handler  stm32f10x_it.o
+    0x08000654   0x08000654   0x00000020   Code   RO         4039    i.__0printf$3       mc_w.l(printf3.o)
+    0x08000674   0x08000674   0x0000000e   Code   RO         4253    i.__scatterload_copy  mc_w.l(handlers.o)
+    0x08000682   0x08000682   0x00000002   Code   RO         4254    i.__scatterload_null  mc_w.l(handlers.o)
+    0x08000684   0x08000684   0x0000000e   Code   RO         4255    i.__scatterload_zeroinit  mc_w.l(handlers.o)
+    0x08000692   0x08000692   0x00000002   PAD
+    0x08000694   0x08000694   0x000001b8   Code   RO         4046    i._printf_core      mc_w.l(printf3.o)
+    0x0800084c   0x0800084c   0x0000001a   Code   RO         2571    i.delay_ms          systick.o
+    0x08000866   0x08000866   0x00000002   PAD
+    0x08000868   0x08000868   0x0000004c   Code   RO         2572    i.delay_us          systick.o
+    0x080008b4   0x080008b4   0x00000024   Code   RO          248    i.fputc             usart1.o
+    0x080008d8   0x080008d8   0x00000004   Code   RO          791    i.main              main.o
+    0x080008dc   0x080008dc   0x00000030   Code   RO         3351    i.prvResetNextTaskUnblockTime  tasks.o
+    0x0800090c   0x0800090c   0x000000ac   Code   RO         3386    i.vTaskSwitchContext  tasks.o
+    0x080009b8   0x080009b8   0x00000034   Code   RO         2689    i.xPortSysTickHandler  port.o
+    0x080009ec   0x080009ec   0x00000020   Code   RO         3399    i.xTaskGetSchedulerState  tasks.o
+    0x08000a0c   0x08000a0c   0x000001d8   Code   RO         3402    i.xTaskIncrementTick  tasks.o
+    0x08000be4   0x08000be4   0x00000020   Data   RO         4251    Region$$Table       anon$$obj.o
+
+
+    Execution Region RW_IRAM1 (Exec base: 0x20000000, Load base: 0x08000c04, Size: 0x000008c8, Max: 0x00010000, ABSOLUTE)
+
+    Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
+
+    0x20000000   0x08000c04   0x00000008   Data   RW          251    .data               usart1.o
+    0x20000008   0x08000c0c   0x00000004   Data   RW         2574    .data               systick.o
+    0x2000000c   0x08000c10   0x00000040   Data   RW         3409    .data               tasks.o
+    0x2000004c   0x08000c50   0x00000004   Data   RW         4225    .data               mc_w.l(stdout.o)
+    0x20000050        -       0x00000190   Zero   RW          250    .bss                usart1.o
+    0x200001e0        -       0x000002e4   Zero   RW         3408    .bss                tasks.o
+    0x200004c4   0x08000c54   0x00000004   PAD
+    0x200004c8        -       0x00000400   Zero   RW          817    STACK               startup_stm32f10x_hd.o
 
 
 ==============================================================================
@@ -1308,30 +2098,26 @@ Image component sizes
 
       Code (inc. data)   RO Data    RW Data    ZI Data      Debug   Object Name
 
-        92         16          0          0          0     254321   beep.o
-       244         20          0          0          0        996   exti.o
-       204         12          0          1          0       1098   key.o
-       910         56          0          0      15360       6563   lcd.o
-       112         28     308312          0          0       1707   main.o
-       172         22          0          0          0       2337   misc.o
-       180         12          0          1          0       1309   music.o
-       232         28          0          0          0       3335   myspi.o
-        40          0          0          0          0        529   servomotor.o
-        36          8        304          0       1024        844   startup_stm32f10x_hd.o
-        52         12          0          0          0       1200   stm32f10x_exti.o
-       458          6          0          0          0       5446   stm32f10x_gpio.o
-        26          0          0          0          0     206890   stm32f10x_it.o
-       244         26          0         20          0       4125   stm32f10x_rcc.o
-         4          0          0          0          0       1270   stm32f10x_tim.o
-       460          6          0          0          0       7179   stm32f10x_usart.o
-       328         28          0          0          0       2053   system_stm32f10x.o
-       154         14          0          4          0       1641   systick.o
-       388         30          0          8        400       4227   usart1.o
+         0          0          0          0          0     242536   beep.o
+       244         20          0          0          0       1004   exti.o
+         4          0          0          0          0        415   main.o
+       202         18          0          0          0       3802   port.o
+        40          0          0          0          0        533   servomotor.o
+        36          8        304          0       1024        848   startup_stm32f10x_hd.o
+        52         12          0          0          0       1208   stm32f10x_exti.o
+        18          0          0          0          0       1812   stm32f10x_gpio.o
+        36          0          0          0          0       5195   stm32f10x_it.o
+         4          0          0          0          0       1278   stm32f10x_tim.o
+       128          0          0          0          0       4239   stm32f10x_usart.o
+       328         28          0          0          0       2069   system_stm32f10x.o
+       102          4          0          4          0       1210   systick.o
+       724        162          0         64        740      18824   tasks.o
+       212         20          0          8        400       3593   usart1.o
 
     ----------------------------------------------------------------------
-      4356        324     308648         40      16788     507070   Object Totals
+      2136        272        336         76       2168     288566   Object Totals
          0          0         32          0          0          0   (incl. Generated)
-        20          0          0          6          4          0   (incl. Padding)
+         6          0          0          0          4          0   (incl. Padding)
 
     ----------------------------------------------------------------------
 
@@ -1347,21 +2133,22 @@ Image component sizes
          8          4          0          0          0          0   entry9a.o
         30          0          0          0          0          0   handlers.o
         36          8          0          0          0         68   init.o
-        50          8          0          0          0        152   printfb.o
+       472         14          0          0          0        184   printf3.o
          0          0          0          4          0          0   stdout.o
+        44          0          0          0          0         80   uidiv.o
 
     ----------------------------------------------------------------------
-       136         24          0          4          0        220   Library Totals
-         0          0          0          0          0          0   (incl. Padding)
+       604         30          0          4          0        332   Library Totals
+         2          0          0          0          0          0   (incl. Padding)
 
     ----------------------------------------------------------------------
 
       Code (inc. data)   RO Data    RW Data    ZI Data      Debug   Library Name
 
-       136         24          0          4          0        220   mc_w.l
+       602         30          0          4          0        332   mc_w.l
 
     ----------------------------------------------------------------------
-       136         24          0          4          0        220   Library Totals
+       604         30          0          4          0        332   Library Totals
 
     ----------------------------------------------------------------------
 
@@ -1370,15 +2157,15 @@ Image component sizes
 
       Code (inc. data)   RO Data    RW Data    ZI Data      Debug   
 
-      4492        348     308648         44      16788     504010   Grand Totals
-      4492        348     308648         44      16788     504010   ELF Image Totals
-      4492        348     308648         44          0          0   ROM Totals
+      2740        302        336         80       2168     287490   Grand Totals
+      2740        302        336         80       2168     287490   ELF Image Totals
+      2740        302        336         80          0          0   ROM Totals
 
 ==============================================================================
 
-    Total RO  Size (Code + RO Data)               313140 ( 305.80kB)
-    Total RW  Size (RW Data + ZI Data)             16832 (  16.44kB)
-    Total ROM Size (Code + RO Data + RW Data)     313184 ( 305.84kB)
+    Total RO  Size (Code + RO Data)                 3076 (   3.00kB)
+    Total RW  Size (RW Data + ZI Data)              2248 (   2.20kB)
+    Total ROM Size (Code + RO Data + RW Data)       3156 (   3.08kB)
 
 ==============================================================================
 

@@ -23,6 +23,8 @@
 
 /* Includes ------------------------------------------------------------------*/
 #include "stm32f10x_it.h"
+#include "FreeRTOS.h"
+#include "task.h"
 
 /** @addtogroup STM32F10x_StdPeriph_Examples
   * @{
@@ -109,9 +111,9 @@ void UsageFault_Handler(void)
   * @param  None
   * @retval None
   */
-void SVC_Handler(void)
-{
-}
+//void SVC_Handler(void)
+//{
+//}
 
 /**
   * @brief  This function handles Debug Monitor exception.
@@ -127,17 +129,26 @@ void DebugMon_Handler(void)
   * @param  None
   * @retval None
   */
-void PendSV_Handler(void)
-{
-}
+//void PendSV_Handler(void)
+//{
+//}
 
 /**
   * @brief  This function handles SysTick Handler.
   * @param  None
   * @retval None
   */
-void SysTick_Handler(void)
-{
+// 声明外部函数：真正的 FreeRTOS 心跳处理逻辑写在 port.c 里
+// 告诉编译器：这个函数别处已经有了，编译时不用管，链接时再去找
+extern void xPortSysTickHandler(void);
+// 重写 SysTick 中断服务函数，将硬件心跳传递给 FreeRTOS
+void SysTick_Handler(void) {
+    // 【安全保护】检查调度器是否已启动
+    // 如果调度器还没启动（系统还没准备好），此时触发中断可能会引发内存错乱或死机
+    // 所以必须先确认调度器状态，不是“未启动”才放行
+    if (xTaskGetSchedulerState() != taskSCHEDULER_NOT_STARTED) { 
+        xPortSysTickHandler(); // 调度器已启动，正常传递心跳，让 FreeRTOS 处理任务调度
+    }
 }
 
 /******************************************************************************/

@@ -21,8 +21,8 @@ Target DLL:      STLink\ST-LINKIII-KEIL_SWO.dll V3.0.6.0
 Dialog DLL:      TCM.DLL V1.36.2.0
  
 <h2>Project:</h2>
-C:\Users\34976\Desktop\STM32WorkSpace\1118_SPILcdDiv_TFT240_320\st-template.uvprojx
-Project File Date:  11/25/2026
+C:\Users\34976\Desktop\STM32WorkSpace\freeroos_SPILcdDiv_TFT240_320\st-template.uvprojx
+Project File Date:  11/26/2026
 
 <h2>Output:</h2>
 *** Using Compiler 'V5.06 update 6 (build 750)', folder: 'D:\WorkProgram\Keil_V5\ARM\ARMCC\Bin'
@@ -37,13 +37,36 @@ App\beep.h(13): warning:  #1295-D: Deprecated declaration beep_off - give arg ty
 App\beep.h(16): warning:  #1-D: last line of file ends without a newline
   #endif
 App\beep.c: 4 warnings, 0 errors
-compiling misc.c...
-compiling 24cxx.c...
-.\Public\SysTick.h(8): warning:  #1295-D: Deprecated declaration systick_init - give arg types
+compiling led.c...
+.\Public\systick.h(8): warning:  #1295-D: Deprecated declaration systick_init - give arg types
   void systick_init();
-.\Public\SysTick.h(15): warning:  #1-D: last line of file ends without a newline
+.\Public\systick.h(15): warning:  #1-D: last line of file ends without a newline
   #endif
-App\24cxx.c: 2 warnings, 0 errors
+App\led.h(28): warning:  #1295-D: Deprecated declaration led_init - give arg types
+  void led_init();
+App\led.h(30): warning:  #1295-D: Deprecated declaration led_on - give arg types
+  void led_on();
+App\led.h(32): warning:  #1295-D: Deprecated declaration led_off - give arg types
+  void led_off();
+App\led.h(38): warning:  #1295-D: Deprecated declaration led_run - give arg types
+  void led_run();
+App\led.h(41): warning:  #1295-D: Deprecated declaration led_smart - give arg types
+  void led_smart();
+App\led.h(43): warning:  #1-D: last line of file ends without a newline
+  #endif
+App\led.c(122): warning:  #1-D: last line of file ends without a newline
+  }
+App\led.c: 9 warnings, 0 errors
+compiling stm32f10x_spi.c...
+assembling startup_stm32f10x_hd.s...
+compiling usart1.c...
+.\Public\systick.h(8): warning:  #1295-D: Deprecated declaration systick_init - give arg types
+  void systick_init();
+.\Public\systick.h(15): warning:  #1-D: last line of file ends without a newline
+  #endif
+App\usart1.h(22): warning:  #1-D: last line of file ends without a newline
+  #endif
+App\usart1.c: 3 warnings, 0 errors
 compiling key.c...
 .\Public\systick.h(8): warning:  #1295-D: Deprecated declaration systick_init - give arg types
   void systick_init();
@@ -56,15 +79,28 @@ App\key.h(36): warning:  #1-D: last line of file ends without a newline
 App\key.c(86): warning:  #1-D: last line of file ends without a newline
   }
 App\key.c: 5 warnings, 0 errors
-compiling usart1.c...
+compiling 24cxx.c...
+.\Public\SysTick.h(8): warning:  #1295-D: Deprecated declaration systick_init - give arg types
+  void systick_init();
+.\Public\SysTick.h(15): warning:  #1-D: last line of file ends without a newline
+  #endif
+App\24cxx.c: 2 warnings, 0 errors
+compiling lcd.c...
+App\lcd.h(45): warning:  #1-D: last line of file ends without a newline
+  #endif
 .\Public\systick.h(8): warning:  #1295-D: Deprecated declaration systick_init - give arg types
   void systick_init();
 .\Public\systick.h(15): warning:  #1-D: last line of file ends without a newline
   #endif
-App\usart1.h(22): warning:  #1-D: last line of file ends without a newline
+App\lcd.c(246): warning:  #1-D: last line of file ends without a newline
+  }
+App\lcd.c: 4 warnings, 0 errors
+compiling iic.c...
+.\Public\SysTick.h(8): warning:  #1295-D: Deprecated declaration systick_init - give arg types
+  void systick_init();
+.\Public\SysTick.h(15): warning:  #1-D: last line of file ends without a newline
   #endif
-App\usart1.c: 3 warnings, 0 errors
-assembling startup_stm32f10x_hd.s...
+App\iic.c: 2 warnings, 0 errors
 compiling exti.c...
 .\Public\systick.h(8): warning:  #1295-D: Deprecated declaration systick_init - give arg types
   void systick_init();
@@ -89,18 +125,7 @@ App\led.h(43): warning:  #1-D: last line of file ends without a newline
 App\exti.c(62): warning:  #1-D: last line of file ends without a newline
   }
 App\exti.c: 11 warnings, 0 errors
-compiling jkey.c...
-.\Public\systick.h(8): warning:  #1295-D: Deprecated declaration systick_init - give arg types
-  void systick_init();
-.\Public\systick.h(15): warning:  #1-D: last line of file ends without a newline
-  #endif
-App\jkey.h(21): warning:  #1-D: last line of file ends without a newline
-  #endif
-App\usart1.h(22): warning:  #1-D: last line of file ends without a newline
-  #endif
-App\jkey.c(51): warning:  #1-D: last line of file ends without a newline
-  }
-App\jkey.c: 5 warnings, 0 errors
+compiling MySPI.c...
 compiling adc_temp.c...
 .\Public\systick.h(8): warning:  #1295-D: Deprecated declaration systick_init - give arg types
   void systick_init();
@@ -111,53 +136,9 @@ App\adc_temp.h(6): warning:  #1295-D: Deprecated declaration ADC_init - give arg
 App\adc_temp.c(36): warning:  #1-D: last line of file ends without a newline
   }
 App\adc_temp.c: 4 warnings, 0 errors
-compiling led.c...
-.\Public\systick.h(8): warning:  #1295-D: Deprecated declaration systick_init - give arg types
-  void systick_init();
-.\Public\systick.h(15): warning:  #1-D: last line of file ends without a newline
-  #endif
-App\led.h(28): warning:  #1295-D: Deprecated declaration led_init - give arg types
-  void led_init();
-App\led.h(30): warning:  #1295-D: Deprecated declaration led_on - give arg types
-  void led_on();
-App\led.h(32): warning:  #1295-D: Deprecated declaration led_off - give arg types
-  void led_off();
-App\led.h(38): warning:  #1295-D: Deprecated declaration led_run - give arg types
-  void led_run();
-App\led.h(41): warning:  #1295-D: Deprecated declaration led_smart - give arg types
-  void led_smart();
-App\led.h(43): warning:  #1-D: last line of file ends without a newline
-  #endif
-App\led.c(122): warning:  #1-D: last line of file ends without a newline
-  }
-App\led.c: 9 warnings, 0 errors
-compiling MySPI.c...
-compiling iic.c...
-.\Public\SysTick.h(8): warning:  #1295-D: Deprecated declaration systick_init - give arg types
-  void systick_init();
-.\Public\SysTick.h(15): warning:  #1-D: last line of file ends without a newline
-  #endif
-App\iic.c: 2 warnings, 0 errors
-compiling stm32f10x_usart.c...
-compiling servoMotor.c...
-.\Public\systick.h(8): warning:  #1295-D: Deprecated declaration systick_init - give arg types
-  void systick_init();
-.\Public\systick.h(15): warning:  #1-D: last line of file ends without a newline
-  #endif
-App\servoMotor.h(11): warning:  #1-D: last line of file ends without a newline
-  #endif
-App\servoMotor.c: 3 warnings, 0 errors
-compiling lcd.c...
-App\lcd.h(45): warning:  #1-D: last line of file ends without a newline
-  #endif
-.\Public\systick.h(8): warning:  #1295-D: Deprecated declaration systick_init - give arg types
-  void systick_init();
-.\Public\systick.h(15): warning:  #1-D: last line of file ends without a newline
-  #endif
-App\lcd.c(246): warning:  #1-D: last line of file ends without a newline
-  }
-App\lcd.c: 4 warnings, 0 errors
 compiling stm32f10x_it.c...
+compiling stm32f10x_gpio.c...
+compiling misc.c...
 compiling motor.c...
 .\Public\systick.h(8): warning:  #1295-D: Deprecated declaration systick_init - give arg types
   void systick_init();
@@ -170,7 +151,14 @@ App\motor.h(39): warning:  #1-D: last line of file ends without a newline
 App\motor.c(55): warning:  #1-D: last line of file ends without a newline
   }    
 App\motor.c: 5 warnings, 0 errors
-compiling stm32f10x_spi.c...
+compiling servoMotor.c...
+.\Public\systick.h(8): warning:  #1295-D: Deprecated declaration systick_init - give arg types
+  void systick_init();
+.\Public\systick.h(15): warning:  #1-D: last line of file ends without a newline
+  #endif
+App\servoMotor.h(11): warning:  #1-D: last line of file ends without a newline
+  #endif
+App\servoMotor.c: 3 warnings, 0 errors
 compiling music.c...
 App\music.h(363): warning:  #1-D: last line of file ends without a newline
   #
@@ -191,14 +179,21 @@ App\key.h(20): warning:  #1295-D: Deprecated declaration key_init - give arg typ
 App\key.h(36): warning:  #1-D: last line of file ends without a newline
   #endif
 App\music.c: 9 warnings, 0 errors
-compiling stm32f10x_gpio.c...
+compiling stm32f10x_usart.c...
 compiling stm32f10x_rcc.c...
-compiling stm32f10x_adc.c...
-compiling stm32f10x_exti.c...
 compiling stm32f10x_i2c.c...
-compiling core_cm3.c...
-compiling stm32f10x_tim.c...
-compiling system_stm32f10x.c...
+compiling jkey.c...
+.\Public\systick.h(8): warning:  #1295-D: Deprecated declaration systick_init - give arg types
+  void systick_init();
+.\Public\systick.h(15): warning:  #1-D: last line of file ends without a newline
+  #endif
+App\jkey.h(21): warning:  #1-D: last line of file ends without a newline
+  #endif
+App\usart1.h(22): warning:  #1-D: last line of file ends without a newline
+  #endif
+App\jkey.c(51): warning:  #1-D: last line of file ends without a newline
+  }
+App\jkey.c: 5 warnings, 0 errors
 compiling main.c...
 .\Public\systick.h(8): warning:  #1295-D: Deprecated declaration systick_init - give arg types
   void systick_init();
@@ -207,20 +202,6 @@ compiling main.c...
 .\App\key.h(20): warning:  #1295-D: Deprecated declaration key_init - give arg types
   void key_init();
 .\App\key.h(36): warning:  #1-D: last line of file ends without a newline
-  #endif
-.\App\usart1.h(22): warning:  #1-D: last line of file ends without a newline
-  #endif
-.\App\adc_temp.h(6): warning:  #1295-D: Deprecated declaration ADC_init - give arg types
-  void ADC_init();
-.\App\lcd.h(45): warning:  #1-D: last line of file ends without a newline
-  #endif
-.\App\image.h(19222): warning:  #1-D: last line of file ends without a newline
-  #endif
-.\App\jkey.h(21): warning:  #1-D: last line of file ends without a newline
-  #endif
-.\App\motor.h(26): warning:  #1295-D: Deprecated declaration motor_init - give arg types
-  void motor_init();
-.\App\motor.h(39): warning:  #1-D: last line of file ends without a newline
   #endif
 .\App\led.h(28): warning:  #1295-D: Deprecated declaration led_init - give arg types
   void led_init();
@@ -234,25 +215,16 @@ compiling main.c...
   void led_smart();
 .\App\led.h(43): warning:  #1-D: last line of file ends without a newline
   #endif
-.\App\servoMotor.h(11): warning:  #1-D: last line of file ends without a newline
+.\App\usart1.h(22): warning:  #1-D: last line of file ends without a newline
   #endif
-.\App\exti.h(12): warning:  #1295-D: Deprecated declaration exti_init - give arg types
-  void exti_init();
-.\App\exti.h(14): warning:  #1-D: last line of file ends without a newline
-  #endif
-.\App\music.h(363): warning:  #1-D: last line of file ends without a newline
-  #
-.\App\beep.h(11): warning:  #1295-D: Deprecated declaration beep_init - give arg types
-  void beep_init();
-.\App\beep.h(12): warning:  #1295-D: Deprecated declaration beep_on - give arg types
-  void beep_on();
-.\App\beep.h(13): warning:  #1295-D: Deprecated declaration beep_off - give arg types
-  void beep_off();
-.\App\beep.h(16): warning:  #1-D: last line of file ends without a newline
-  #endif
-User\main.c(226): warning:  #1-D: last line of file ends without a newline
-  #endif
-User\main.c: 26 warnings, 0 errors
+User\main.c(14): warning:  #111-D: statement is unreachable
+  	return 0;
+User\main.c: 12 warnings, 0 errors
+compiling stm32f10x_adc.c...
+compiling core_cm3.c...
+compiling stm32f10x_exti.c...
+compiling stm32f10x_tim.c...
+compiling system_stm32f10x.c...
 compiling systick.c...
 Public\systick.h(8): warning:  #1295-D: Deprecated declaration systick_init - give arg types
   void systick_init();
@@ -261,10 +233,19 @@ Public\systick.h(15): warning:  #1-D: last line of file ends without a newline
 Public\systick.c(4): warning:  #550-D: variable "fac_ms"  was set but never used
   static u16 fac_ms;
 Public\systick.c: 3 warnings, 0 errors
+compiling heap_4.c...
+compiling croutine.c...
+compiling port.c...
+compiling list.c...
+compiling event_groups.c...
+compiling stream_buffer.c...
+compiling queue.c...
+compiling timers.c...
+compiling tasks.c...
 linking...
-Program Size: Code=4492 RO-data=308648 RW-data=44 ZI-data=16788  
+Program Size: Code=2740 RO-data=336 RW-data=80 ZI-data=2168  
 FromELF: creating hex file...
-".\Obj\st-template.axf" - 0 Error(s), 95 Warning(s).
+".\Obj\st-template.axf" - 0 Error(s), 81 Warning(s).
 
 <h2>Software Packages used:</h2>
 
@@ -278,7 +259,7 @@ Package Vendor: Keil
   D:\WorkProgram\ARM\Keil\STM32F1xx_DFP\2.4.0\Device\Include
 
 <h2>Collection of Component Files used:</h2>
-Build Time Elapsed:  00:00:01
+Build Time Elapsed:  00:00:02
 </pre>
 </body>
 </html>

@@ -29,3 +29,14 @@
 .\obj\stm32f10x_it.o: .\Libraries\STM32F10x_StdPeriph_Driver\inc\stm32f10x_usart.h
 .\obj\stm32f10x_it.o: .\Libraries\STM32F10x_StdPeriph_Driver\inc\stm32f10x_wwdg.h
 .\obj\stm32f10x_it.o: .\Libraries\STM32F10x_StdPeriph_Driver\inc\misc.h
+.\obj\stm32f10x_it.o: .\FreeRTOS\include\FreeRTOS.h
+.\obj\stm32f10x_it.o: D:\WorkProgram\Keil_V5\ARM\ARMCC\Bin\..\include\stddef.h
+.\obj\stm32f10x_it.o: .\FreeRTOS\include\FreeRTOSConfig.h
+.\obj\stm32f10x_it.o: D:\WorkProgram\Keil_V5\ARM\ARMCC\Bin\..\include\stdio.h
+.\obj\stm32f10x_it.o: .\FreeRTOS\include\projdefs.h
+.\obj\stm32f10x_it.o: .\FreeRTOS\include\portable.h
+.\obj\stm32f10x_it.o: .\FreeRTOS\include\deprecated_definitions.h
+.\obj\stm32f10x_it.o: .\FreeRTOS\portable\RVDS\ARM_CM3\portmacro.h
+.\obj\stm32f10x_it.o: .\FreeRTOS\include\mpu_wrappers.h
+.\obj\stm32f10x_it.o: .\FreeRTOS\include\task.h
+.\obj\stm32f10x_it.o: .\FreeRTOS\include\list.h
