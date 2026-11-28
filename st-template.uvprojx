@@ -467,6 +467,26 @@
               <FileType>1</FileType>
               <FilePath>.\App\freeRTOS_task.c</FilePath>
             </File>
+            <File>
+              <FileName>freeRTOS_task01.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\App\freeRTOS_task01.c</FilePath>
+            </File>
+            <File>
+              <FileName>freeRTOS_task02.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\App\freeRTOS_task02.c</FilePath>
+            </File>
+            <File>
+              <FileName>freeRTOS_task03.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\App\freeRTOS_task03.c</FilePath>
+            </File>
+            <File>
+              <FileName>freeRTOS_task04.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\App\freeRTOS_task04.c</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>
