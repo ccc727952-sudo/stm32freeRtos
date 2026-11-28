@@ -1,5 +1,6 @@
 #include "key.h"
-
+#include "FreeRTOS.h"
+#include "task.h"
 
 
 
@@ -72,7 +73,7 @@ u8 key_scan(u8 mode){
     static u8 flag=1;
     if(mode) flag = 1;
     if(flag  && (KEY1==0||KEY2==0||KEY3==0||KEY4==0)){
-        delay_ms(10);
+        vTaskDelay(10);
         flag=0;
         if (KEY1==0) return 1;    
         if (KEY2==0) return 2;  

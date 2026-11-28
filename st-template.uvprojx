@@ -462,6 +462,11 @@
               <FileType>1</FileType>
               <FilePath>.\App\music.c</FilePath>
             </File>
+            <File>
+              <FileName>freeRTOS_task.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\App\freeRTOS_task.c</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>

@@ -31,3 +31,14 @@
 .\obj\key.o: .\Libraries\STM32F10x_StdPeriph_Driver\inc\stm32f10x_wwdg.h
 .\obj\key.o: .\Libraries\STM32F10x_StdPeriph_Driver\inc\misc.h
 .\obj\key.o: .\Public\systick.h
+.\obj\key.o: .\FreeRTOS\include\FreeRTOS.h
+.\obj\key.o: D:\WorkProgram\Keil_V5\ARM\ARMCC\Bin\..\include\stddef.h
+.\obj\key.o: .\FreeRTOS\include\FreeRTOSConfig.h
+.\obj\key.o: D:\WorkProgram\Keil_V5\ARM\ARMCC\Bin\..\include\stdio.h
+.\obj\key.o: .\FreeRTOS\include\projdefs.h
+.\obj\key.o: .\FreeRTOS\include\portable.h
+.\obj\key.o: .\FreeRTOS\include\deprecated_definitions.h
+.\obj\key.o: .\FreeRTOS\portable\RVDS\ARM_CM3\portmacro.h
+.\obj\key.o: .\FreeRTOS\include\mpu_wrappers.h
+.\obj\key.o: .\FreeRTOS\include\task.h
+.\obj\key.o: .\FreeRTOS\include\list.h

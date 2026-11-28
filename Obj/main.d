@@ -43,4 +43,5 @@
 .\obj\main.o: .\App\key.h
 .\obj\main.o: .\Public\systick.h
 .\obj\main.o: .\App\led.h
+.\obj\main.o: .\App\freeRTOS_task.h
 .\obj\main.o: .\App\usart1.h
