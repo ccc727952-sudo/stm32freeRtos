@@ -1,0 +1,54 @@
+# ============================================================
+# STM32 / Keil MDK 工程 .gitignore
+# 说明：源文件（App/ User/ Libraries/ FreeRTOS/ Public/）需要提交，
+#       只忽略编译产物、调试输出和每台电脑不同的本地配置。
+# ============================================================
+
+# ---------- Keil 编译输出目录 ----------
+Obj/
+Listings/
+Objects/
+Output/
+
+# ---------- Keil 编译中间文件与固件 ----------
+*.o
+*.d
+*.crf
+*.axf
+*.elf
+*.hex
+*.bin
+*.sct
+*.map
+*.lst
+*.lnp
+*.dep
+*.iex
+*.sbr
+*.build_log.htm
+
+# ---------- Keil 界面/调试本地配置（每台机器不同） ----------
+*.uvguix.*
+*.uvoptx
+*.uvopt
+
+# ---------- 调试器、日志与临时文件 ----------
+*.log
+.vscode/uv4.log.lock
+.vscode/*.log
+JLinkLog.txt
+JLinkSettings.ini
+EventRecorderStub.scvd
+DebugConfig/*.dbgconf
+
+# ---------- EIDE / clangd 自动生成 ----------
+.eide/
+compile_commands.json
+
+# ---------- 编辑器与系统杂项 ----------
+.DS_Store
+Thumbs.db
+desktop.ini
+*~
+*.bak
+*.tmp
